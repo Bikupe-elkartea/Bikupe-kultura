@@ -485,6 +485,37 @@ body.lang-es .lang-es-only {
     margin-bottom: 0.5rem;
 }
 
+.footer a,
+.footer a:link,
+.footer a:visited,
+.footer-ig,
+.footer-ig:link,
+.footer-ig:visited {
+    color: var(--color-blanco);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.footer a:hover,
+.footer a:focus-visible,
+.footer-ig:hover,
+.footer-ig:focus-visible {
+    color: var(--color-fondo);
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.footer-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+}
+
+.icono-ig {
+    flex-shrink: 0;
+}
+
 .copy {
     margin-top: 1.2rem;
     font-size: 0.8rem;
@@ -507,7 +538,4 @@ body.lang-es .lang-es-only {
     }
 
     .lang-switch {
-        font-size: 0.82rem;
-        padding: 0.3rem 0.55rem;
-    }
-}
+        font-size: 0.
