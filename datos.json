@@ -50,36 +50,28 @@
   ],
   "peliculas": [
     {
-      "titulo": {
-        "eu": "Black Is Beltza II: Ainhoa",
-        "es": "Black Is Beltza II: Ainhoa"
-      },
-      "ano": 2022,
-      "direccion": "Fermin Muguruza",
-      "tipo": {
-        "eu": "Animaziozko filma",
-        "es": "Película de animación"
-      },
-      "sinapsia": {
-        "eu": "Ainhoa 1988an Euskal Herrira bidaiatzen du bere aita Manexen lurra ezagutzeko, Gerra Hotzaren azken urteetan eta sare ilunen artean.",
-        "es": "Ainhoa viaja en 1988 al País Vasco para conocer la tierra de su padre Manex en los últimos años de la Guerra Fría y entre tramas oscuras."
-      }
+      "titulo": "\"Black Is Beltza II: Ainhoa\" - Fermin Muguruza",
+      "autor_rec": "Bikupe",
+      "desc_eu": "Ainhoak 1988an Euskal Herrira egiten duen bidaia bere aita Manexen lurra ezagutzeko, Gerra Hotzaren azken urteetan.",
+      "desc_es": "El viaje de Ainhoa en 1988 al País Vasco para conocer la tierra de su padre Manex en los últimos años de la Guerra Fría."
     },
     {
-      "titulo": {
-        "eu": "Guillem Agulló",
-        "es": "Guillem Agulló"
-      },
-      "ano": 2020,
-      "direccion": "Carlos Marqués-Marcet",
-      "tipo": {
-        "eu": "Dokumentala / Filma",
-        "es": "Documental / Película"
-      },
-      "sinapsia": {
-        "eu": "1993ko apirilaren 11n Montanejos-en faxismoak eraildako 18 urteko gazte valentziarraren kasua eta memoriaren borroka.",
-        "es": "El asesinato del joven valenciano antifascista de 18 años en Montanejos el 11 de abril de 1993 y la lucha por su memoria."
-      }
+      "titulo": "\"Guillem Agulló\" - Carlos Marqués-Marcet",
+      "autor_rec": "socio 1300",
+      "desc_eu": "1993an Montanejosen faxismoak eraildako 18 urteko gazte valentziarraren kasua eta memoriaren aldeko borroka.",
+      "desc_es": "El caso del joven valenciano antifascista asesinado en Montanejos en 1993 y la lucha por su memoria."
+    },
+    {
+      "titulo": "\"Lasa eta Zabala\" - Pablo Malo",
+      "autor_rec": "socio 1300",
+      "desc_eu": "1983an Baionan desagertutako Joxean Lasa eta Joxi Zabala euskal errefuxiatuen kasuan oinarritutako filma.",
+      "desc_es": "Película basada en el caso de los jóvenes refugiados vascos Joxean Lasa y Joxi Zabala, desaparecidos en Bayona en 1983."
+    },
+    {
+      "titulo": "\"Irati\" - Paul Urkijo Alijo",
+      "autor_rec": "Bikupe",
+      "desc_eu": "VIII. mendeko Pirinioetan girotutako abentura eta mitologia filma, Enekoren eta Iratiren bidaia jarraituz.",
+      "desc_es": "Aventura y mitología ambientada en los Pirineos del siglo VIII siguiendo el viaje de Eneko e Irati."
     }
   ]
 }
