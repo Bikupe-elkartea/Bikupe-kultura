@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7F1926">
+    <title>Bikupe Elkartea</title>
+    <link rel="stylesheet" href="bik.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.jpg">
+    <link rel="apple-touch-icon" href="icon-192.jpg">
+</head>
+<body>
+
+    <!-- Barra superior -->
+    <nav class="navbar">
+        <div class="nav-izq">
+            <button type="button" id="btn-abrir-menu" class="btn-menu" aria-label="Menua ireki / Abrir menú">
+                <span>☰</span>
+               <!--  <span class="lang-eu-only">Aurkibidea</span>
+                <span class="lang-es-only">Índice</span> -->
+            </button>
+        </div>
+
+        <div class="logo" data-ir-a="hasiera"><em> Herria egiteko jaio ginen</em></div>
+
+        <div class="lang-switch">
+            <a href="#" id="btn-eu" class="active">EU</a>
+            <span>|</span>
+            <a href="#" id="btn-es">ES</a>
+        </div>
+    </nav>
+
+    <!-- Fondo oscuro y Tira lateral desplegable -->
+    <div id="overlay-menu" class="overlay-menu"></div>
+
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Nabigazio menua">
+        <div class="menu-lateral-cabecera">
+            <span class="menu-lateral-titulo">Bikupe Elkartea</span>
+            <button type="button" id="btn-cerrar-menu" class="btn-cerrar-menu" aria-label="Menua itxi / Cerrar menú">✕</button>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="#hasiera" data-ir-a="hasiera" class="nav-activo">
+                    <span class="lang-eu-only">Hasiera</span>
+                    <span class="lang-es-only">Inicio</span>
+                </a>
+            </li>
+            <li>
+                <a href="#ekitaldiak" data-ir-a="ekitaldiak">
+                    <span class="lang-eu-only">Ekitaldiak</span>
+                    <span class="lang-es-only">Actos</span>
+                </a>
+            </li>
+            <li>
+                <a href="#kultura" data-ir-a="kultura">
+                    <span class="lang-eu-only">Kultura</span>
+                    <span class="lang-es-only">Cultura</span>
+                </a>
+            </li>
+            <li>
+                <a href="#elkartea" data-ir-a="elkartea">
+                    <span class="lang-eu-only">Elkartea</span>
+                    <span class="lang-es-only">Sociedad</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- VISTA 1: INICIO / PORTADA + HISTORIA -->
+    <div id="hasiera" class="vista-seccion seccion-activa">
+        <header class="hero">
+            <h1>Bikupe Elkartea</h1>
+
+            <p class="hero-eu lang-eu-only">Elkartean egiten diren kultur ekitaldiak zabaltzeko aplikazioa, bai eta bazkideek eta herriko jendeak liburu eta filmen gomendioak partekatzeko gunea ere, guztiok kultura alternatibo eta osasuntsuaz goza dezagun.</p>
+            <p class="hero-es lang-es-only">Aplicación creada para difundir los actos culturales que se hacen en la sociedad y contar con un espacio donde socios y gente del pueblo compartan recomendaciones de libros y películas para disfrutar de una cultura alternativa y saludable.</p>
+
+            <div class="hero-botones">
+                <a href="#ekitaldiak" data-ir-a="ekitaldiak" class="btn">
+                    <span class="lang-eu-only">Hurrengo ekitaldiak</span>
+                    <span class="lang-es-only">Próximos actos</span>
+                </a>
+                <a href="#kultura" data-ir-a="kultura" class="btn btn-secundario">
+                    <span class="lang-eu-only">Kultura txokoa</span>
+                    <span class="lang-es-only">Rincón cultural</span>
+                </a>
+            </div>
+        </header>
+
+        <div class="container">
+            <article class="caja-historia">
+                <h2 class="lang-eu-only">Zertarako da aplikazio hau </h2>
+                <h2 class="lang-es-only">Para qué sirve esta aplicación</h2>
+
+                <p class="lang-eu-only">
+                    Aplikazio hau elkarteko kultur ekitaldiak zabaltzeko sortu da, eta baita bazkideek zein herriko jendeak liburu eta filmen gomendioak uzteko txoko gisa ere, guztiok kultura alternatibo eta osasuntsu batez gozatu ahal izateko.
+                </p>
+                <p class="lang-es-only">
+                    Esta página y aplicación está pensada para difundir los actos culturales de la sociedad y ofrecer un apartado donde socios y vecinos del pueblo puedan poner sus recomendaciones de libros y películas, con el ánimo de que todos podamos disfrutar de una cultura alternativa y saludable.
+                </p>
+
+                
+            </article>
+        </div>
+    </div>
+
+    <!-- VISTA 2: PRÓXIMOS ACTOS (Se rellena desde datos.json) -->
+    <main id="ekitaldiak" class="container vista-seccion">
+        <h2 class="titulo-seccion lang-eu-only">Hurrengo Ekitaldiak</h2>
+        <h2 class="titulo-seccion lang-es-only">Próximos Actos Programados</h2>
+        <p class="subtitulo-es lang-eu-only">Elkartean datozen asteetan antolatutako jarduerak eta kartelak.</p>
+        <p class="subtitulo-es lang-es-only">Actividades y carteles programados en la sociedad durante las próximas semanas.</p>
+
+        <div id="lista-actos" class="grid-actos"></div>
+    </main>
+
+    <!-- VISTA 3: RINCÓN CULTURAL (Se rellena desde datos.json) -->
+    <section id="kultura" class="container vista-seccion">
+        <h2 class="titulo-seccion lang-eu-only">Bazkideen Kultura Txokoa</h2>
+        <h2 class="titulo-seccion lang-es-only">El Rincón Cultural de los Socios</h2>
+
+        <p class="subtitulo-es lang-eu-only">Bazkideen artean partekatzeko liburu eta filmen gomendioak.</p>
+        <p class="subtitulo-es lang-es-only">Recomendaciones literarias y cinematográficas para compartir entre socios.</p>
+
+        <div class="grid-cultura">
+            <div class="columna-cultura">
+                <h3 class="lang-eu-only">Gomendatutako Liburuak</h3>
+                <h3 class="lang-es-only">Libros Recomendados</h3>
+                <div id="lista-libros"></div>
+            </div>
+
+            <div class="columna-cultura">
+                <h3 class="lang-eu-only">Gomendatutako Filmak</h3>
+                <h3 class="lang-es-only">Películas Recomendadas</h3>
+                <div id="lista-peliculas"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA 4: SOCIEDAD / CONTACTO Y DATOS -->
+    <section id="elkartea" class="container vista-seccion">
+        <h2 class="titulo-seccion lang-eu-only">Bikupe Elkartea</h2>
+        <h2 class="titulo-seccion lang-es-only">Sociedad Bikupe</h2>
+        <p class="subtitulo-es lang-eu-only">Kultura Elkartea • Egoitza Berritua</p>
+        <p class="subtitulo-es lang-es-only">Sociedad Cultural • Local Renovado</p>
+
+       <article class="caja-historia">
+                <h2 class="lang-eu-only">Gure Historia eta Izenaren Jatorria</h2>
+                <h2 class="lang-es-only">Nuestra Historia y el Origen del Nombre</h2>
+
+                <p class="lang-eu-only">
+                    <strong>Bikupe</strong> izenak Antsoaingo herri zaharreko erroetan du jatorria. Antzina, herriko bizilagunak herri zaharreko pikondoaren itzalpean biltzen ziren elkartzeko, solas egiteko eta komunitatea egiteko.
+                </p>
+                <p class="lang-es-only">
+                    El nombre de <strong>Bikupe</strong> hunde sus raíces en el antiguo pueblo de Ansoáin. Antiguamente, los vecinos se reunían a la sombra de la higuera del pueblo viejo para encontrarse, conversar y hacer vida en común.
+                </p>
+
+                <p class="lang-eu-only">
+                    Euskaraz, pikondoari <em>pikua</em> esaten zaio, eta dokumentatuta eta jasota dago garai hartan <em>bikupean</em> geratzen zirela —hau da, pikondoaren azpian, <em>pikuondoan</em> edo pikondoaren ondoan—.
+                </p>
+                <p class="lang-es-only">
+                    En euskera, higuera es <em>pikua</em>, y está documentado que solían quedar <em>bikupean</em>: es decir, debajo de la higuera, <em>pikuondoan</em>, junto a ella.
+                </p>
+
+                <p class="lang-eu-only">
+                    Espiritu horri jarraipena emanez, Bikupe Elkartea gaur egun ere mahaiaren eta kulturaren inguruan elkartzeko topagune ireki eta abegikorra da, egoitza berrituarekin gure herriko bizitza eta giroa elikatzen jarraitzeko.
+                </p>
+                <p class="lang-es-only">
+                    Siguiendo ese mismo espíritu, Bikupe Elkartea mantiene hoy vivo ese punto de encuentro alrededor de la mesa y la cultura, con un local renovado para seguir compartiendo momentos y cuidando la vida de nuestro pueblo.
+                </p>
+            </article>
+    </section>
+
+    <footer class="footer">
+        <h3>Bikupe Elkartea</h3>
+        <p class="footer-es lang-eu-only">Kultura Elkartea</p>
+        <p class="footer-es lang-es-only">Sociedad Cultural</p>
+        <p class="contacto-dato">📍 Mendikale kalea, 12 | ✉️ Bikupe@hotmail.com</p>
+        <p class="copy lang-eu-only">© 2026 Bikupe Elkartea</p>
+        <p class="copy lang-es-only">© 2026 Bikupe Elkartea</p>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+
+        // Control de menú lateral desplegable
+        const btnAbrirMenu = document.getElementById('btn-abrir-menu');
+        const btnCerrarMenu = document.getElementById('btn-cerrar-menu');
+        const menuLateral = document.getElementById('menu-lateral');
+        const overlayMenu = document.getElementById('overlay-menu');
+
+        function abrirMenu() {
+            menuLateral.classList.add('abierto');
+            overlayMenu.classList.add('abierto');
+        }
+
+        function cerrarMenu() {
+            menuLateral.classList.remove('abierto');
+            overlayMenu.classList.remove('abierto');
+        }
+
+        btnAbrirMenu.addEventListener('click', abrirMenu);
+        btnCerrarMenu.addEventListener('click', cerrarMenu);
+        overlayMenu.addEventListener('click', cerrarMenu);
+
+        // Navegación entre vistas
+        const botonesNavegacion = document.querySelectorAll('[data-ir-a]');
+        const vistas = document.querySelectorAll('.vista-seccion');
+        const enlacesMenu = document.querySelectorAll('.nav-links a');
+
+        function mostrarSeccion(idSeccion) {
+            vistas.forEach((vista) => {
+                vista.classList.remove('seccion-activa');
+            });
+
+            const destino = document.getElementById(idSeccion);
+            if (destino) {
+                destino.classList.add('seccion-activa');
+            }
+
+            enlacesMenu.forEach((enlace) => {
+                enlace.classList.toggle('nav-activo', enlace.getAttribute('data-ir-a') === idSeccion);
+            });
+
+            cerrarMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        botonesNavegacion.forEach((boton) => {
+            boton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const destino = boton.getAttribute('data-ir-a');
+                mostrarSeccion(destino);
+            });
+        });
+
+        // Selector de idioma EU / ES
+        const btnEu = document.getElementById('btn-eu');
+        const btnEs = document.getElementById('btn-es');
+
+        btnEu.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.documentElement.lang = 'eu';
+            document.body.classList.remove('lang-es');
+            btnEu.classList.add('active');
+            btnEs.classList.remove('active');
+        });
+
+        btnEs.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.documentElement.lang = 'es';
+            document.body.classList.add('lang-es');
+            btnEs.classList.add('active');
+            btnEu.classList.remove('active');
+        });
+
+        // Cargar actos y recomendaciones culturales desde datos.json
+        async function cargarDatosSociedad() {
+            try {
+                const respuesta = await fetch('./datos.json');
+                if (!respuesta.ok) throw new Error('No se pudo cargar datos.json');
+                const datos = await respuesta.json();
+
+                const contenedorActos = document.getElementById('lista-actos');
+                contenedorActos.innerHTML = datos.actos.map((acto) => {
+                    const bloqueCartel = acto.cartel
+                        ? `<img src="${acto.cartel}" alt="${acto.titulo_eu} / ${acto.titulo_es}">`
+                        : `<div class="cartel-placeholder">
+                               <span>🖼️</span>
+                               <p class="lang-eu-only">Ekitaldiaren kartela</p>
+                               <p class="lang-es-only">Cartel del acto</p>
+                           </div>`;
+
+                    return `
+                        <article class="card-acto">
+                            <div class="cartel-contenedor">
+                                <div class="fecha-insignia">
+                                    <span class="lang-eu-only">${acto.fecha_eu}</span>
+                                    <span class="lang-es-only">${acto.fecha_es}</span>
+                                </div>
+                                ${bloqueCartel}
+                            </div>
+                            <div class="info-acto">
+                                <h3 class="lang-eu-only">${acto.titulo_eu}</h3>
+                                <h3 class="lang-es-only">${acto.titulo_es}</h3>
+                                <p class="hora lang-eu-only">${acto.hora_eu}</p>
+                                <p class="hora lang-es-only">${acto.hora_es}</p>
+                                <p class="texto-eu lang-eu-only">${acto.desc_eu}</p>
+                                <p class="texto-es lang-es-only">${acto.desc_es}</p>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                const crearFichaCultura = (item) => `
+                    <article class="ficha-recomendacion">
+                        <h4>${item.titulo}</h4>
+                        <p class="autor-rec lang-eu-only">Gomendatzailea: ${item.autor_rec}</p>
+                        <p class="autor-rec lang-es-only">Recomendado por: ${item.autor_rec}</p>
+                        <p class="texto-eu lang-eu-only">${item.desc_eu}</p>
+                        <p class="texto-es lang-es-only">${item.desc_es}</p>
+                    </article>
+                `;
+
+                document.getElementById('lista-libros').innerHTML = datos.libros.map(crearFichaCultura).join('');
+                document.getElementById('lista-peliculas').innerHTML = datos.peliculas.map(crearFichaCultura).join('');
+            } catch (error) {
+                console.error('Error cargando datos.json:', error);
+            }
+        }
+
+        cargarDatosSociedad();
+    </script>
+</body>
+</html>

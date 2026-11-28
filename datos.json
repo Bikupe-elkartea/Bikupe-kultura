@@ -1,0 +1,65 @@
+{
+  "actos": [
+    {
+      "fecha_eu": "ABE<br>30",
+      "fecha_es": "27<br>DIC",
+      "cartel": "",
+      "titulo_eu": "Txikikaraokea",
+      "titulo_es": "KaraokeTxiki",
+      "hora_eu": "18:00etan | Areto Nagusia",
+      "hora_es": "18:00h | Salón Principal",
+      "desc_eu": "Txikientzako karaokea gau zaharraz mozorratuta",
+      "desc_es": "Karaoke para los mas txikis disfrazados de noche vieja."
+    },
+    {
+      "fecha_eu": "OTS<br>04",
+      "fecha_es": "05<br>FEB",
+      "cartel": "",
+      "titulo_eu": "Ihauteriak",
+      "titulo_es": "Carnavales",
+      "hora_eu": "20:00etan | DJ fulanit ekin gaupasa",
+      "hora_es": "20:00h | Gaupasa con DJ fulanit",
+      "desc_eu": "Animatu eta agur esan neguari!.",
+      "desc_es": "Animate y di adios al invierno!."
+    },
+    {
+      "fecha_eu": "OTS<br>19",
+      "fecha_es": "19<br>FEB",
+      "cartel": "",
+      "titulo_eu": "Batzar orokorra",
+      "titulo_es": "Asamblea general",
+      "hora_eu": "🕒 19:00ean | Areto nagusia",
+      "hora_es": "🕒 19:00h | Salón principal",
+      "desc_eu": "2027ko bazkideen batzar orokorra.",
+      "desc_es": "Asanblea general de los socios de 2027."
+    }
+  ],
+  "libros": [
+    {
+      "titulo": "\"Obabakoak\" - Bernardo Atxaga",
+      "autor_rec": "Iñaki M.",
+      "desc_eu": "Ezinbestekoa gure narratiba ulertzeko. Magiaz eta landa-tradizioz betetako istorioak.",
+      "desc_es": "Imprescindible para entender nuestra narrativa. Historias entrelazadas llenas de magia y tradición rural."
+    },
+    {
+      "titulo": "\"Martutene\" - Ramon Saizarbitoria",
+      "autor_rec": "Ane G.",
+      "desc_eu": "Eleberri sakon eta bikaina, neguko arratsaldeetan lasai irakurtzeko aproposa.",
+      "desc_es": "Una novela profunda y brillante, ideal para leer con calma en las tardes de invierno."
+    }
+  ],
+  "peliculas": [
+    {
+      "titulo": "\"Handia\" (2017)",
+      "autor_rec": "Mikel A.",
+      "desc_eu": "Argazki ikusgarria eta gure sustraiei buruzko istorio gizatiar bezain hunkigarria.",
+      "desc_es": "Fotografía espectacular y una historia profundamente humana sobre nuestras raíces."
+    },
+    {
+      "titulo": "\"El festín de Babette\" (1987)",
+      "autor_rec": "Maite R.",
+      "desc_eu": "Elkarte gastronomiko baterako film perfektua: mahai onak pertsonak nola batzen dituen erakusten du.",
+      "desc_es": "La película perfecta para una sociedad gastronómica: cómo la buena mesa une a las personas."
+    }
+  ]
+}

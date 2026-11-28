@@ -1,0 +1,22 @@
+{
+  "name": "Bikupe Elkartea",
+  "short_name": "Bikupe",
+  "description": "Gastronomia eta Kultura Elkartea - Ekitaldiak eta gomendioak",
+  "lang": "eu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#5c2c1d",
+ "icons": [
+    {
+      "src": "icon-192.jpg",
+      "sizes": "192x192",
+      "type": "image/jpg"
+    },
+    {
+      "src": "icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpg"
+    }
+  ]
+}

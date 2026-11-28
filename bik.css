@@ -1,0 +1,513 @@
+/* Tipografía personalizada KumbhSans */
+@font-face {
+    font-family: 'KumbhSans';
+    src: url('KumbhSans-VariableFont_YOPQ,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Kolore aldagaiak / Variables de color */
+:root {
+    --color-primario: #7f1926;    /* Gorri iluna / Burdeos profundo */
+    --color-secundario: #2E2A28;  /* Salbia berdea / Verde salvia equilibrado */
+    --color-fondo: #faf7f2;       /* Krema leuna / Crema cálido */
+    --color-blanco: #ffffff;
+    --color-texto: #2b2625;
+    --color-texto-es: #6c6664;    /* Gaztelaniarako gris epela */
+    --color-borde: #e3dcd3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'KumbhSans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Control de idioma: por defecto se muestra Euskera (EU) */
+.lang-es-only {
+    display: none;
+}
+
+body.lang-es .lang-eu-only {
+    display: none;
+}
+
+body.lang-es .lang-es-only {
+    display: revert;
+}
+
+/* Control de vistas (Páginas tipo App) */
+.vista-seccion {
+    display: none;
+    animation: aparecer 0.25s ease-in-out;
+}
+
+.vista-seccion.seccion-activa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra superior (Header fijo con título centrado) */
+.navbar {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.9rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 0.5rem;
+}
+
+.nav-izq {
+    grid-column: 1;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+.btn-menu {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--color-blanco);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 0.45rem 0.75rem;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background-color 0.2s;
+}
+
+.btn-menu:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.logo {
+    grid-column: 2;
+    justify-self: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Hizkuntza hautatzailea */
+.lang-switch {
+    grid-column: 3;
+    justify-self: end;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.lang-switch a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    opacity: 0.75;
+}
+
+.lang-switch a.active {
+    font-weight: bold;
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Tira lateral desplegable (Drawer) */
+.overlay-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.overlay-menu.abierto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    max-width: 82vw;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    z-index: 210;
+    padding: 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.25);
+}
+
+.menu-lateral.abierto {
+    transform: translateX(0);
+}
+
+.menu-lateral-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.menu-lateral-titulo {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.btn-cerrar-menu {
+    background: transparent;
+    border: none;
+    color: var(--color-blanco);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    line-height: 1;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-links a {
+    display: block;
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    opacity: 0.9;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    opacity: 1;
+}
+
+.nav-links a.nav-activo {
+    background-color: var(--color-secundario);
+    font-weight: 700;
+    opacity: 1;
+}
+
+/* Azala / Hero */
+.hero {
+    background: linear-gradient(rgba(99, 122, 109, 0.86), rgba(127, 25, 38, 0.90)), 
+                url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80') center/cover;
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 4.5rem 1.5rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.hero-eu,
+.hero-es {
+    font-size: 1.2rem;
+    max-width: 680px;
+    margin: 0 auto 2rem auto;
+    font-weight: 400;
+}
+
+.hero-botones {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    background-color: var(--color-blanco);
+    color: var(--color-primario);
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--color-fondo);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--color-blanco);
+    border: 2px solid var(--color-blanco);
+}
+
+.btn-secundario:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Eduki nagusia */
+.container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    flex: 1;
+}
+
+.titulo-seccion {
+    text-align: center;
+    color: var(--color-primario);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.subtitulo-es {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: var(--color-texto-es);
+    font-size: 1.05rem;
+}
+
+/* Tarjeta de historia / presentación en portada */
+.caja-historia {
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-top: 4px solid var(--color-secundario);
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 850px;
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.caja-historia h2 {
+    color: var(--color-primario);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.caja-historia p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.caja-historia p:last-child {
+    margin-bottom: 0;
+}
+
+/* Ekitaldien sarea (CSS Grid con espacio para cartel) */
+.grid-actos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.8rem;
+}
+
+.card-acto {
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+.cartel-contenedor {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: #efe9e1;
+    border-bottom: 1px solid var(--color-borde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cartel-contenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cartel-placeholder {
+    text-align: center;
+    color: var(--color-primario);
+    opacity: 0.75;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.cartel-placeholder span {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+.fecha-insignia {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.info-acto {
+    padding: 1.3rem;
+    flex: 1;
+}
+
+.info-acto h3 {
+    color: var(--color-primario);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.hora {
+    font-size: 0.85rem;
+    color: var(--color-secundario);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.texto-eu,
+.texto-es {
+    font-size: 0.95rem;
+}
+
+/* Kultura Txokoa */
+.grid-cultura {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.columna-cultura h3 {
+    color: var(--color-secundario);
+    border-bottom: 2px solid var(--color-secundario);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.ficha-recomendacion {
+    background-color: var(--color-blanco);
+    border-left: 4px solid var(--color-primario);
+    padding: 1.2rem;
+    margin-bottom: 1.2rem;
+    border-radius: 0 6px 6px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.ficha-recomendacion h4 {
+    margin-bottom: 0.2rem;
+    color: var(--color-texto);
+    font-weight: 700;
+}
+
+.autor-rec {
+    font-size: 0.85rem;
+    color: var(--color-texto-es);
+    margin-bottom: 0.7rem;
+}
+
+/* Oina / Footer */
+.footer {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: auto;
+}
+
+.footer h3 {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.footer-es {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 0.8rem;
+}
+
+.contacto-dato {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.copy {
+    margin-top: 1.2rem;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+/* Ajustes para pantallas estrechas de móvil */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0.8rem 4%;
+    }
+
+    .btn-menu .lang-eu-only,
+    .btn-menu .lang-es-only {
+        display: none;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    .lang-switch {
+        font-size: 0.82rem;
+        padding: 0.3rem 0.55rem;
+    }
+}
