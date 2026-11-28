@@ -36,16 +36,28 @@
   ],
   "libros": [
     {
-      "titulo": "\"Obabakoak\" - Bernardo Atxaga",
-      "autor_rec": "Iñaki M.",
-      "desc_eu": "Ezinbestekoa gure narratiba ulertzeko. Magiaz eta landa-tradizioz betetako istorioak.",
-      "desc_es": "Imprescindible para entender nuestra narrativa. Historias entrelazadas llenas de magia y tradición rural."
+      "titulo": "\"Feminismoa denon kontua da\" - bell hooks",
+      "autor_rec": "Bikupe",
+      "desc_eu": "Feminismoa modu argi, hurbil eta eraldatzailean ulertzeko ezinbesteko saiakera (Katakrak Liburuak).",
+      "desc_es": "Ensayo imprescindible para entender el feminismo de forma clara, cercana y transformadora (editado por Katakrak)."
     },
     {
-      "titulo": "\"Martutene\" - Ramon Saizarbitoria",
-      "autor_rec": "Ane G.",
-      "desc_eu": "Eleberri sakon eta bikaina, neguko arratsaldeetan lasai irakurtzeko aproposa.",
-      "desc_es": "Una novela profunda y brillante, ideal para leer con calma en las tardes de invierno."
+      "titulo": "\"Walden\" - Henry David Thoreau",
+      "autor_rec": "Bikupe",
+      "desc_eu": "Naturarekiko harremanari, bizitza xumeari eta askatasunari buruzko klasikoa, Danele Sarriugartek euskaratua (Katakrak).",
+      "desc_es": "Clásico sobre la vida sencilla, la naturaleza y la libertad individual frente al consumo (edición en euskera de Katakrak)."
+    },
+    {
+      "titulo": "\"Calibán y la bruja\" - Silvia Federici",
+      "autor_rec": "Bikupe",
+      "desc_eu": "Kapitalismoaren sorrera, ondasun komunen galera eta sorgin-ehizaren historia aztertzen dituen funtsezko lana.",
+      "desc_es": "Obra fundamental sobre el origen del capitalismo, el cercamiento de los bienes comunes y la caza de brujas."
+    },
+    {
+      "titulo": "\"Los desposeídos\" - Ursula K. Le Guin",
+      "autor_rec": "Bikupe",
+      "desc_eu": "Bi mundu kontrajarriren arteko zientzia-fikziozko eleberri kritikoa: elkartasuna, utopia eta askatasuna jokoan.",
+      "desc_es": "Novela crítica de ciencia ficción entre dos mundos opuestos que pone a prueba la utopía, el apoyo mutuo y la libertad."
     }
   ],
   "peliculas": [
@@ -57,13 +69,13 @@
     },
     {
       "titulo": "\"Guillem Agulló\" - Carlos Marqués-Marcet",
-      "autor_rec": "socio 1300",
+      "autor_rec": "Bikupe",
       "desc_eu": "1993an Montanejosen faxismoak eraildako 18 urteko gazte valentziarraren kasua eta memoriaren aldeko borroka.",
       "desc_es": "El caso del joven valenciano antifascista asesinado en Montanejos en 1993 y la lucha por su memoria."
     },
     {
       "titulo": "\"Lasa eta Zabala\" - Pablo Malo",
-      "autor_rec": "socio 1300",
+      "autor_rec": "Bikupe",
       "desc_eu": "1983an Baionan desagertutako Joxean Lasa eta Joxi Zabala euskal errefuxiatuen kasuan oinarritutako filma.",
       "desc_es": "Película basada en el caso de los jóvenes refugiados vascos Joxean Lasa y Joxi Zabala, desaparecidos en Bayona en 1983."
     },
