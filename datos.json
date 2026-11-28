@@ -50,16 +50,36 @@
   ],
   "peliculas": [
     {
-      "titulo": "\"Handia\" (2017)",
-      "autor_rec": "Mikel A.",
-      "desc_eu": "Argazki ikusgarria eta gure sustraiei buruzko istorio gizatiar bezain hunkigarria.",
-      "desc_es": "Fotografía espectacular y una historia profundamente humana sobre nuestras raíces."
+      "titulo": {
+        "eu": "Black Is Beltza II: Ainhoa",
+        "es": "Black Is Beltza II: Ainhoa"
+      },
+      "ano": 2022,
+      "direccion": "Fermin Muguruza",
+      "tipo": {
+        "eu": "Animaziozko filma",
+        "es": "Película de animación"
+      },
+      "sinapsia": {
+        "eu": "Ainhoa 1988an Euskal Herrira bidaiatzen du bere aita Manexen lurra ezagutzeko, Gerra Hotzaren azken urteetan eta sare ilunen artean.",
+        "es": "Ainhoa viaja en 1988 al País Vasco para conocer la tierra de su padre Manex en los últimos años de la Guerra Fría y entre tramas oscuras."
+      }
     },
     {
-      "titulo": "\"El festín de Babette\" (1987)",
-      "autor_rec": "Maite R.",
-      "desc_eu": "Elkarte gastronomiko baterako film perfektua: mahai onak pertsonak nola batzen dituen erakusten du.",
-      "desc_es": "La película perfecta para una sociedad gastronómica: cómo la buena mesa une a las personas."
+      "titulo": {
+        "eu": "Guillem Agulló",
+        "es": "Guillem Agulló"
+      },
+      "ano": 2020,
+      "direccion": "Carlos Marqués-Marcet",
+      "tipo": {
+        "eu": "Dokumentala / Filma",
+        "es": "Documental / Película"
+      },
+      "sinapsia": {
+        "eu": "1993ko apirilaren 11n Montanejos-en faxismoak eraildako 18 urteko gazte valentziarraren kasua eta memoriaren borroka.",
+        "es": "El asesinato del joven valenciano antifascista de 18 años en Montanejos el 11 de abril de 1993 y la lucha por su memoria."
+      }
     }
   ]
 }
