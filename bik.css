@@ -309,7 +309,8 @@ body.lang-es .lang-es-only {
 
 /* Noticias / Albisteak (Portada + Sección) */
 .portada-noticias {
-    padding-bottom: 0;
+    padding-bottom: 3rem;
+    margin-bottom: 2.5rem;
 }
 
 .cabecera-bloque {
