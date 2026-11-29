@@ -299,15 +299,15 @@
 
             const bloqueEnlace = noticia.enlace_url
                 ? `<a href="${noticia.enlace_url}" target="_blank" rel="noopener noreferrer" class="btn-noticia-enlace">
-                       <span class="lang-eu-only">🗳️ ${noticia.enlace_texto_eu || 'Bozkatu'}</span>
-                       <span class="lang-es-only">🗳️ ${noticia.enlace_texto_es || 'Votar'}</span>
+                       <span class="lang-eu-only"> ${noticia.enlace_texto_eu || 'Bozkatu'}</span>
+                       <span class="lang-es-only"> ${noticia.enlace_texto_es || 'Votar'}</span>
                    </a>`
                 : '';
 
             const bloquePdf = noticia.pdf
                 ? `<a href="${noticia.pdf}" download class="btn-descarga-pdf">
-                       <span class="lang-eu-only">📄 ${noticia.pdf_texto_eu || 'PDFa deskargatu'}</span>
-                       <span class="lang-es-only">📄 ${noticia.pdf_texto_es || 'Descargar PDF'}</span>
+                       <span class="lang-eu-only"> ${noticia.pdf_texto_eu || 'PDFa deskargatu'}</span>
+                       <span class="lang-es-only"> ${noticia.pdf_texto_es || 'Descargar PDF'}</span>
                    </a>`
                 : '';
 
