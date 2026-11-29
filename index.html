@@ -288,18 +288,42 @@
             btnEu.classList.remove('active');
         });
 
+       function formatearTextoNoticia(texto = '') {
+            return texto.replace(/\n/g, '<br>');
+        }
+
         function renderTarjetaNoticia(noticia, esPortada = false) {
             const insigniaNueva = noticia.nueva
                 ? `<span class="insignia-nueva lang-eu-only">Berria</span><span class="insignia-nueva lang-es-only">Nueva</span>`
                 : '';
 
+            const bloqueEnlace = noticia.enlace_url
+                ? `<a href="${noticia.enlace_url}" target="_blank" rel="noopener noreferrer" class="btn-noticia-enlace">
+                       <span class="lang-eu-only">🗳️ ${noticia.enlace_texto_eu || 'Bozkatu'}</span>
+                       <span class="lang-es-only">🗳️ ${noticia.enlace_texto_es || 'Votar'}</span>
+                   </a>`
+                : '';
+
+            const bloquePdf = noticia.pdf
+                ? `<a href="${noticia.pdf}" download class="btn-descarga-pdf">
+                       <span class="lang-eu-only">📄 ${noticia.pdf_texto_eu || 'PDFa deskargatu'}</span>
+                       <span class="lang-es-only">📄 ${noticia.pdf_texto_es || 'Descargar PDF'}</span>
+                   </a>`
+                : '';
+
+            const accionesNoticia = (bloqueEnlace || bloquePdf)
+                ? `<div class="noticia-acciones">${bloqueEnlace}${bloquePdf}</div>`
+                : '';
+
             const textoDescriptivo = esPortada
-                ? `<p class="texto-eu lang-eu-only">${noticia.resumen_eu}</p>
-                   <p class="texto-es lang-es-only">${noticia.resumen_es}</p>`
-                : `<p class="texto-eu lang-eu-only">${noticia.resumen_eu}</p>
-                   <p class="texto-es lang-es-only">${noticia.resumen_es}</p>
-                   <p class="cuerpo-noticia lang-eu-only">${noticia.cuerpo_eu || ''}</p>
-                   <p class="cuerpo-noticia lang-es-only">${noticia.cuerpo_es || ''}</p>`;
+                ? `<p class="texto-eu lang-eu-only">${formatearTextoNoticia(noticia.resumen_eu)}</p>
+                   <p class="texto-es lang-es-only">${formatearTextoNoticia(noticia.resumen_es)}</p>
+                   ${accionesNoticia}`
+                : `<p class="texto-eu lang-eu-only">${formatearTextoNoticia(noticia.resumen_eu)}</p>
+                   <p class="texto-es lang-es-only">${formatearTextoNoticia(noticia.resumen_es)}</p>
+                   <p class="cuerpo-noticia lang-eu-only">${formatearTextoNoticia(noticia.cuerpo_eu || '')}</p>
+                   <p class="cuerpo-noticia lang-es-only">${formatearTextoNoticia(noticia.cuerpo_es || '')}</p>
+                   ${accionesNoticia}`;
 
             return `
                 <article class="card-noticia ${noticia.nueva ? 'noticia-destacada' : ''}">
