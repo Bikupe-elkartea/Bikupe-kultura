@@ -307,6 +307,92 @@ body.lang-es .lang-es-only {
     font-size: 1.05rem;
 }
 
+/* Noticias / Albisteak (Portada + Sección) */
+.portada-noticias {
+    padding-bottom: 0;
+}
+
+.cabecera-bloque {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.cabecera-bloque .titulo-seccion {
+    text-align: left;
+    margin-bottom: 0;
+}
+
+.enlace-ver-mas {
+    color: var(--color-primario);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.98rem;
+}
+
+.enlace-ver-mas:hover {
+    text-decoration: underline;
+}
+
+.grid-noticias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-noticia {
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-top: 4px solid var(--color-secundario);
+    border-radius: 8px;
+    padding: 1.35rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.card-noticia.noticia-destacada {
+    border-top-color: var(--color-primario);
+}
+
+.noticia-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-texto-es);
+    font-weight: 600;
+}
+
+.insignia-nueva {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.card-noticia h3 {
+    color: var(--color-primario);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cuerpo-noticia {
+    font-size: 0.94rem;
+    color: var(--color-texto-es);
+    margin-top: 0.25rem;
+}
+
 /* Tarjeta de historia / presentación en portada */
 .caja-historia {
     background-color: var(--color-blanco);
@@ -485,34 +571,24 @@ body.lang-es .lang-es-only {
     margin-bottom: 0.5rem;
 }
 
-.footer a,
-.footer a:link,
-.footer a:visited,
-.footer-ig,
-.footer-ig:link,
-.footer-ig:visited {
-    color: var(--color-blanco);
-    text-decoration: none;
-    transition: opacity 0.2s ease;
-}
-
-.footer a:hover,
-.footer a:focus-visible,
-.footer-ig:hover,
-.footer-ig:focus-visible {
-    color: var(--color-fondo);
-    text-decoration: none;
-    opacity: 0.85;
-}
-
 .footer-ig {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-weight: 500;
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.footer-ig:hover {
+    opacity: 1;
+    text-decoration: underline;
 }
 
 .icono-ig {
+    display: block;
     flex-shrink: 0;
 }
 
@@ -540,5 +616,9 @@ body.lang-es .lang-es-only {
     .lang-switch {
         font-size: 0.82rem;
         padding: 0.3rem 0.55rem;
+    }
+
+    .cabecera-bloque .titulo-seccion {
+        font-size: 1.6rem;
     }
 }
