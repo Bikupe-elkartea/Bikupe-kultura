@@ -7,7 +7,7 @@ const CACHE_NAME = 'bikupe-v3';
 const ARCHIVOS_BASE = [
   './',
   './index.html',
-  './styles.css',
+  './bik.css',
   './manifest.json',
   './datos.json',
   './icon-192.jpg',
