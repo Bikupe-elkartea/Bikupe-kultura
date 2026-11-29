@@ -1,4 +1,30 @@
 {
+  "noticias": [
+    {
+      "id": "not-1",
+      "nueva": true,
+      "fecha_eu": "2026-11-29",
+      "fecha_es": "29/11/2026",
+      "titulo_eu": "Gabonetako eta otsaileko ekitaldiak martxan",
+      "titulo_es": "Arranca la programación de Navidad y febrero",
+      "resumen_eu": "Txikikaraokea, Ihauteriak eta 2027ko batzar orokorra iragarri dira elkartean.",
+      "resumen_es": "Se anuncian el karaoke infantil, los carnavales y la asamblea general de 2027.",
+      "cuerpo_eu": "Datozen hilabeteetarako hitzordu nagusiak zehaztu dira: abenduan Txikikaraokea, otsailean Ihauteriak DJ fulanitekin eta otsailaren 19an bazkideen batzar orokorra.",
+      "cuerpo_es": "Ya están fijadas las citas principales de los próximos meses: en diciembre el karaoke infantil, en febrero los carnavales con DJ fulanit y el 19 de febrero la asamblea general de socios."
+    },
+    {
+      "id": "not-2",
+      "nueva": false,
+      "fecha_eu": "2026-11-15",
+      "fecha_es": "15/11/2026",
+      "titulo_eu": "Kultura txokoa eguneratuta liburu eta film berriekin",
+      "titulo_es": "El rincón cultural actualizado con libros y películas",
+      "resumen_eu": "Euskal zinemako, memoriako eta saiakerako gomendio berriak eskuragarri daude.",
+      "resumen_es": "Ya puedes consultar recomendaciones de cine vasco, memoria histórica y ensayo.",
+      "cuerpo_eu": "Bazkideek eta herriko jendeak gomendio berriak bidaltzeko aukera dute bikupekulturala@gmail.com helbidera.",
+      "cuerpo_es": "Socios y vecinos pueden seguir enviando propuestas de lectura y cine a bikupekulturala@gmail.com."
+    }
+  ],
   "actos": [
     {
       "fecha_eu": "ABE<br>30",
