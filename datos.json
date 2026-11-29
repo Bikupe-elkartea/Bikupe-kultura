@@ -23,7 +23,26 @@
       "resumen_es": "Ya puedes consultar recomendaciones de cine vasco, memoria histórica y ensayo.",
       "cuerpo_eu": "Bazkideek eta herriko jendeak gomendio berriak bidaltzeko aukera dute bikupekulturala@gmail.com helbidera.",
       "cuerpo_es": "Socios y vecinos pueden seguir enviando propuestas de lectura y cine a bikupekulturala@gmail.com."
-    }
+    },
+    {
+  "id": "not-3",
+  "nueva": true,
+  "fecha_eu": "2026-11-29",
+  "fecha_es": "29/11/2026",
+  "titulo_eu": "BIKUPE, BETI KULTURAREKIN",
+  "titulo_es": "BIKUPE, SIEMPRE CON LA CULTURA",
+  "resumen_eu": "BIKUPEren kultur proiektua onartu dute 2027ko aurrekontu parte-hartzaileetarako, eta orain herritarron txanda da bozkatzeko.",
+  "resumen_es": "El proyecto cultural de BIKUPE ha sido aprobado para los presupuestos participativos de 2027, y ahora es el turno de votar.",
+  "cuerpo_eu": "BIKUPEren kultur proiektua onartu dute 2027ko aurrekontu parte-hartzaileetarako, eta orain herritarron txanda da bozkatzeko.\n\n• Inork egin ez duen zerbait: Obrak eta materiala erosi beharrean, debaldeko kultur ekitaldi polit bat proposatu dugu. Aurrekontu hauen 7 urteetan inori ez zitzaion bururatu hirugarren aukera hau erabiltzea!\n\n• Helburua: Familiei eta euskaldun guztiei zuzendutako euskarazko ekitaldi bat da, Antsoaingo Euskararen Eguna topera indartzeko.\n\nHERRIA EGITEKO JAIO GINEN.",
+  "cuerpo_es": "El proyecto cultural de BIKUPE ha sido aprobado para los presupuestos participativos de 2027, y ahora es el turno de votar.\n\n• Algo que nadie ha hecho: En lugar de proponer obras o compra de material, hemos planteado un acto cultural gratuito. ¡En los 7 años de estos presupuestos a nadie se le había ocurrido usar esta tercera vía!\n\n• Objetivo: Es un acto en euskera dirigido a familias y personas euskaldunes para impulsar a tope el Día del Euskera de Ansoáin.\n\nHERRIA EGITEKO JAIO GINEN.",
+  "enlace_url": "https://example.org/votacion-aurrekontuak",
+  "enlace_texto_eu": "Bozkatzeko webgunera joan",
+  "enlace_texto_es": "Ir a la web de votación",
+  "pdf": "Bikupeko aurrekontu partehartzailea.pdf",
+  "pdf_texto_eu": "Proiektuaren PDFa deskargatu",
+  "pdf_texto_es": "Descargar PDF del proyecto"
+}
+    
   ],
   "actos": [
     {
