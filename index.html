@@ -17,8 +17,6 @@
         <div class="nav-izq">
             <button type="button" id="btn-abrir-menu" class="btn-menu" aria-label="Menua ireki / Abrir menú">
                 <span>☰</span>
-               <!--  <span class="lang-eu-only">Aurkibidea</span>
-                <span class="lang-es-only">Índice</span> -->
             </button>
         </div>
 
@@ -48,6 +46,12 @@
                 </a>
             </li>
             <li>
+                <a href="#albisteak" data-ir-a="albisteak">
+                    <span class="lang-eu-only">Albisteak</span>
+                    <span class="lang-es-only">Noticias</span>
+                </a>
+            </li>
+            <li>
                 <a href="#ekitaldiak" data-ir-a="ekitaldiak">
                     <span class="lang-eu-only">Ekitaldiak</span>
                     <span class="lang-es-only">Actos</span>
@@ -68,7 +72,7 @@
         </ul>
     </aside>
 
-    <!-- VISTA 1: INICIO / PORTADA + HISTORIA -->
+    <!-- VISTA 1: INICIO / PORTADA + NOVEDADES + HISTORIA -->
     <div id="hasiera" class="vista-seccion seccion-activa">
         <header class="hero">
             <h1>Bikupe Elkartea</h1>
@@ -88,6 +92,19 @@
             </div>
         </header>
 
+        <!-- Bloque de noticias nuevas en portada (solo visible si hay noticias marcadas como "nueva": true) -->
+        <section id="portada-noticias" class="container portada-noticias" style="display: none;">
+            <div class="cabecera-bloque">
+                <h2 class="titulo-seccion lang-eu-only">Albiste Berriak</h2>
+                <h2 class="titulo-seccion lang-es-only">Últimas Noticias</h2>
+                <a href="#albisteak" data-ir-a="albisteak" class="enlace-ver-mas">
+                    <span class="lang-eu-only">Albiste guztiak →</span>
+                    <span class="lang-es-only">Ver todas las noticias →</span>
+                </a>
+            </div>
+            <div id="lista-noticias-portada" class="grid-noticias"></div>
+        </section>
+
         <div class="container">
             <article class="caja-historia">
                 <h2 class="lang-eu-only">Zertarako da aplikazio hau </h2>
@@ -99,13 +116,21 @@
                 <p class="lang-es-only">
                     Esta página y aplicación está pensada para difundir los actos culturales de la sociedad y ofrecer un apartado donde socios y vecinos del pueblo puedan poner sus recomendaciones de libros y películas, con el ánimo de que todos podamos disfrutar de una cultura alternativa y saludable.
                 </p>
-
-                
             </article>
         </div>
     </div>
 
-    <!-- VISTA 2: PRÓXIMOS ACTOS (Se rellena desde datos.json) -->
+    <!-- VISTA 2: NOTICIAS / ALBISTEAK (Se rellena desde datos.json) -->
+    <section id="albisteak" class="container vista-seccion">
+        <h2 class="titulo-seccion lang-eu-only">Albisteak</h2>
+        <h2 class="titulo-seccion lang-es-only">Noticias de la Sociedad</h2>
+        <p class="subtitulo-es lang-eu-only">Elkarteko azken berriak, oharrak eta argitalpenak.</p>
+        <p class="subtitulo-es lang-es-only">Novedades, avisos y publicaciones recientes de Bikupe Elkartea.</p>
+
+        <div id="lista-noticias" class="grid-noticias"></div>
+    </section>
+
+    <!-- VISTA 3: PRÓXIMOS ACTOS (Se rellena desde datos.json) -->
     <main id="ekitaldiak" class="container vista-seccion">
         <h2 class="titulo-seccion lang-eu-only">Hurrengo Ekitaldiak</h2>
         <h2 class="titulo-seccion lang-es-only">Próximos Actos Programados</h2>
@@ -115,15 +140,15 @@
         <div id="lista-actos" class="grid-actos"></div>
     </main>
 
-    <!-- VISTA 3: RINCÓN CULTURAL (Se rellena desde datos.json) -->
+    <!-- VISTA 4: RINCÓN CULTURAL (Se rellena desde datos.json) -->
     <section id="kultura" class="container vista-seccion">
         <h2 class="titulo-seccion lang-eu-only">Bazkideen Kultura Txokoa</h2>
         <h2 class="titulo-seccion lang-es-only">El Rincón Cultural de los Socios</h2>
 
         <p class="subtitulo-es lang-eu-only">Bazkideen artean partekatzeko liburu eta filmen gomendioak.</p>
         <p class="subtitulo-es lang-eu-only">Bidali zure gomendioak helbide honetara; bikupekulturala@gmail.com.</p>
-        <p class="subtitulo-es lang-es-only">Recomendaciones literarias y cinematográficas para compartir entre socios.</p>
-        <p class="subtitulo-es lang-es-only">Manda tus recomendaciones a la siguiente direccion; bikupekulturala@gmail.com.</p>
+        <p class="subtitulo-es lang-eu-only">Recomendaciones literarias y cinematográficas para compartir entre socios.</p>
+        <p class="subtitulo-es lang-eu-only">Manda tus recomendaciones a la siguiente direccion; bikupekulturala@gmail.com.</p>
 
         <div class="grid-cultura">
             <div class="columna-cultura">
@@ -140,38 +165,38 @@
         </div>
     </section>
 
-    <!-- VISTA 4: SOCIEDAD / CONTACTO Y DATOS -->
+    <!-- VISTA 5: SOCIEDAD / CONTACTO Y DATOS -->
     <section id="elkartea" class="container vista-seccion">
         <h2 class="titulo-seccion lang-eu-only">Bikupe Elkartea</h2>
         <h2 class="titulo-seccion lang-es-only">Sociedad Bikupe</h2>
         <p class="subtitulo-es lang-eu-only">Kultura Elkartea • Egoitza Berritua</p>
         <p class="subtitulo-es lang-es-only">Sociedad Cultural • Local Renovado</p>
 
-       <article class="caja-historia">
-                <h2 class="lang-eu-only">Gure Historia eta Izenaren Jatorria</h2>
-                <h2 class="lang-es-only">Nuestra Historia y el Origen del Nombre</h2>
+        <article class="caja-historia">
+            <h2 class="lang-eu-only">Gure Historia eta Izenaren Jatorria</h2>
+            <h2 class="lang-es-only">Nuestra Historia y el Origen del Nombre</h2>
 
-                <p class="lang-eu-only">
-                    <strong>Bikupe</strong> izenak Antsoaingo herri zaharreko erroetan du jatorria. Antzina, herriko bizilagunak herri zaharreko pikondoaren itzalpean biltzen ziren elkartzeko, solas egiteko eta komunitatea egiteko.
-                </p>
-                <p class="lang-es-only">
-                    El nombre de <strong>Bikupe</strong> hunde sus raíces en el antiguo pueblo de Ansoáin. Antiguamente, los vecinos se reunían a la sombra de la higuera del pueblo viejo para encontrarse, conversar y hacer vida en común.
-                </p>
+            <p class="lang-eu-only">
+                <strong>Bikupe</strong> izenak Antsoaingo herri zaharreko erroetan du jatorria. Antzina, herriko bizilagunak herri zaharreko pikondoaren itzalpean biltzen ziren elkartzeko, solas egiteko eta komunitatea egiteko.
+            </p>
+            <p class="lang-es-only">
+                El nombre de <strong>Bikupe</strong> hunde sus raíces en el antiguo pueblo de Ansoáin. Antiguamente, los vecinos se reunían a la sombra de la higuera del pueblo viejo para encontrarse, conversar y hacer vida en común.
+            </p>
 
-                <p class="lang-eu-only">
-                    Euskaraz, pikondoari <em>pikua</em> esaten zaio, eta dokumentatuta eta jasota dago garai hartan <em>bikupean</em> geratzen zirela —hau da, pikondoaren azpian, <em>pikuondoan</em> edo pikondoaren ondoan—.
-                </p>
-                <p class="lang-es-only">
-                    En euskera, higuera es <em>pikua</em>, y está documentado que solían quedar <em>bikupean</em>: es decir, debajo de la higuera, <em>pikuondoan</em>, junto a ella.
-                </p>
+            <p class="lang-eu-only">
+                Euskaraz, pikondoari <em>pikua</em> esaten zaio, eta dokumentatuta eta jasota dago garai hartan <em>bikupean</em> geratzen zirela —hau da, pikondoaren azpian, <em>pikuondoan</em> edo pikondoaren ondoan—.
+            </p>
+            <p class="lang-es-only">
+                En euskera, higuera es <em>pikua</em>, y está documentado que solían quedar <em>bikupean</em>: es decir, debajo de la higuera, <em>pikuondoan</em>, junto a ella.
+            </p>
 
-                <p class="lang-eu-only">
-                    Espiritu horri jarraipena emanez, Bikupe Elkartea gaur egun ere mahaiaren eta kulturaren inguruan elkartzeko topagune ireki eta abegikorra da, egoitza berrituarekin gure herriko bizitza eta giroa elikatzen jarraitzeko.
-                </p>
-                <p class="lang-es-only">
-                    Siguiendo ese mismo espíritu, Bikupe Elkartea mantiene hoy vivo ese punto de encuentro alrededor de la mesa y la cultura, con un local renovado para seguir compartiendo momentos y cuidando la vida de nuestro pueblo.
-                </p>
-            </article>
+            <p class="lang-eu-only">
+                Espiritu horri jarraipena emanez, Bikupe Elkartea gaur egun ere mahaiaren eta kulturaren inguruan elkartzeko topagune ireki eta abegikorra da, egoitza berrituarekin gure herriko bizitza eta giroa elikatzen jarraitzeko.
+            </p>
+            <p class="lang-es-only">
+                Siguiendo ese mismo espíritu, Bikupe Elkartea mantiene hoy vivo ese punto de encuentro alrededor de la mesa y la cultura, con un local renovado para seguir compartiendo momentos y cuidando la vida de nuestro pueblo.
+            </p>
+        </article>
     </section>
 
     <footer class="footer">
@@ -180,22 +205,22 @@
         <p class="footer-es lang-es-only">Sociedad Cultural</p>
         <p class="contacto-dato">📍 Mendikale kalea, 12 | ✉️ Bikupe@hotmail.com</p>
         <p>
-    <a
-      href="https://www.instagram.com/bikupe.elkartea/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="footer-ig"
-      aria-label="Bikupe elkartearen instagrama"
-    >
-      <svg class="icono-ig" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"
-        />
-      </svg>
-      <span>@bikupe.elkartea</span>
-    </a>
-  </p>
+            <a
+              href="https://www.instagram.com/bikupe.elkartea/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-ig"
+              aria-label="Bikupe elkartearen instagrama"
+            >
+              <svg class="icono-ig" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"
+                />
+              </svg>
+              <span>@bikupe.elkartea</span>
+            </a>
+        </p>
         <p class="copy lang-eu-only">© 2026 Bikupe Elkartea</p>
         <p class="copy lang-es-only">© 2026 Bikupe Elkartea</p>
     </footer>
@@ -227,8 +252,7 @@
         btnCerrarMenu.addEventListener('click', cerrarMenu);
         overlayMenu.addEventListener('click', cerrarMenu);
 
-        // Navegación entre vistas
-        const botonesNavegacion = document.querySelectorAll('[data-ir-a]');
+        // Navegación entre vistas (delegación para incluir enlaces generados dinámicamente)
         const vistas = document.querySelectorAll('.vista-seccion');
         const enlacesMenu = document.querySelectorAll('.nav-links a');
 
@@ -250,12 +274,12 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        botonesNavegacion.forEach((boton) => {
-            boton.addEventListener('click', (e) => {
-                e.preventDefault();
-                const destino = boton.getAttribute('data-ir-a');
-                mostrarSeccion(destino);
-            });
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-ir-a]');
+            if (!trigger) return;
+            e.preventDefault();
+            const destino = trigger.getAttribute('data-ir-a');
+            mostrarSeccion(destino);
         });
 
         // Selector de idioma EU / ES
@@ -278,13 +302,67 @@
             btnEu.classList.remove('active');
         });
 
-        // Cargar actos y recomendaciones culturales desde datos.json
+        function renderTarjetaNoticia(noticia, esPortada = false) {
+            const insigniaNueva = noticia.nueva
+                ? `<span class="insignia-nueva lang-eu-only">Berria</span><span class="insignia-nueva lang-es-only">Nueva</span>`
+                : '';
+
+            const textoDescriptivo = esPortada
+                ? `<p class="texto-eu lang-eu-only">${noticia.resumen_eu}</p>
+                   <p class="texto-es lang-es-only">${noticia.resumen_es}</p>`
+                : `<p class="texto-eu lang-eu-only">${noticia.resumen_eu}</p>
+                   <p class="texto-es lang-es-only">${noticia.resumen_es}</p>
+                   <p class="cuerpo-noticia lang-eu-only">${noticia.cuerpo_eu || ''}</p>
+                   <p class="cuerpo-noticia lang-es-only">${noticia.cuerpo_es || ''}</p>`;
+
+            return `
+                <article class="card-noticia ${noticia.nueva ? 'noticia-destacada' : ''}">
+                    <div class="noticia-meta">
+                        <span class="fecha-noticia lang-eu-only">${noticia.fecha_eu}</span>
+                        <span class="fecha-noticia lang-es-only">${noticia.fecha_es}</span>
+                        ${insigniaNueva}
+                    </div>
+                    <h3 class="lang-eu-only">${noticia.titulo_eu}</h3>
+                    <h3 class="lang-es-only">${noticia.titulo_es}</h3>
+                    ${textoDescriptivo}
+                </article>
+            `;
+        }
+
+        // Cargar noticias, actos y recomendaciones culturales desde datos.json
         async function cargarDatosSociedad() {
             try {
                 const respuesta = await fetch('./datos.json');
                 if (!respuesta.ok) throw new Error('No se pudo cargar datos.json');
                 const datos = await respuesta.json();
 
+                // 1. Noticias (sección completa + noticias nuevas en portada)
+                const noticias = Array.isArray(datos.noticias) ? datos.noticias : [];
+                const contenedorNoticias = document.getElementById('lista-noticias');
+                const bloquePortadaNoticias = document.getElementById('portada-noticias');
+                const contenedorPortadaNoticias = document.getElementById('lista-noticias-portada');
+
+                if (contenedorNoticias) {
+                    contenedorNoticias.innerHTML = noticias.length
+                        ? noticias.map((n) => renderTarjetaNoticia(n, false)).join('')
+                        : `<p class="lang-eu-only">Oraingoz ez dago albisterik.</p><p class="lang-es-only">Por el momento no hay noticias publicadas.</p>`;
+                }
+
+                const noticiasNuevas = noticias.filter((n) => Boolean(n.nueva));
+                if (bloquePortadaNoticias && contenedorPortadaNoticias) {
+                    if (noticiasNuevas.length > 0) {
+                        contenedorPortadaNoticias.innerHTML = noticiasNuevas
+                            .slice(0, 3)
+                            .map((n) => renderTarjetaNoticia(n, true))
+                            .join('');
+                        bloquePortadaNoticias.style.display = '';
+                    } else {
+                        bloquePortadaNoticias.style.display = 'none';
+                        contenedorPortadaNoticias.innerHTML = '';
+                    }
+                }
+
+                // 2. Actos
                 const contenedorActos = document.getElementById('lista-actos');
                 contenedorActos.innerHTML = datos.actos.map((acto) => {
                     const bloqueCartel = acto.cartel
@@ -316,6 +394,7 @@
                     `;
                 }).join('');
 
+                // 3. Cultura
                 const crearFichaCultura = (item) => `
                     <article class="ficha-recomendacion">
                         <h4>${item.titulo}</h4>
