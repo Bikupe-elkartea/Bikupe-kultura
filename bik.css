@@ -538,4 +538,7 @@ body.lang-es .lang-es-only {
     }
 
     .lang-switch {
-        font-size: 0.
+        font-size: 0.82rem;
+        padding: 0.3rem 0.55rem;
+    }
+}
