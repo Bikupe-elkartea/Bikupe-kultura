@@ -253,7 +253,9 @@
     </footer>
 
     <script>
- // Filtro de acceso por número de socio + contraseña común (duración: 1 hora)
+// ==========================================
+        // FILTRO DE ACCESO Y CIERRE DE SESIÓN
+        // ==========================================
         const CLAVE_SOCIOS = 'bikupe2026';
         const DURACION_SESION_MS = 60 * 60 * 1000; // 1 hora
 
@@ -277,6 +279,7 @@
         const inputClave = document.getElementById('input-clave');
         const checkRecordar = document.getElementById('check-recordar');
         const errorClave = document.getElementById('error-clave');
+        const btnCerrarSesion = document.getElementById('btn-cerrar-sesion');
 
         function limpiarSesionGuardada() {
             sessionStorage.removeItem('bikupe_acceso_ok');
@@ -290,7 +293,6 @@
         function tieneAccesoVigente() {
             const ahora = Date.now();
 
-            // 1. Revisar sesión activa en sessionStorage
             const expiraSession = Number(sessionStorage.getItem('bikupe_expira_en'));
             const socioSession = Number(sessionStorage.getItem('bikupe_num_socio'));
             if (
@@ -303,7 +305,6 @@
                 return true;
             }
 
-            // 2. Revisar acceso recordado en localStorage (si no ha caducado la hora)
             const expiraLocal = Number(localStorage.getItem('bikupe_expira_en'));
             const socioLocal = Number(localStorage.getItem('bikupe_socio_recordado'));
             const claveLocal = localStorage.getItem('bikupe_clave_recordada');
@@ -314,14 +315,12 @@
                 Number.isFinite(expiraLocal) &&
                 ahora < expiraLocal
             ) {
-                // Sincroniza sessionStorage con el tiempo restante
                 sessionStorage.setItem('bikupe_acceso_ok', '1');
                 sessionStorage.setItem('bikupe_num_socio', String(socioLocal));
                 sessionStorage.setItem('bikupe_expira_en', String(expiraLocal));
                 return true;
             }
 
-            // Si había algo caducado o inválido, lo limpiamos
             limpiarSesionGuardada();
             return false;
         }
@@ -359,6 +358,21 @@
                 inputClave.focus();
             }
         });
+
+        // --> AQUÍ VA LO NUEVO (Cerrar sesión) <--
+        function cerrarSesionSocio() {
+            limpiarSesionGuardada();
+
+            if (inputSocio) inputSocio.value = '';
+            if (inputClave) inputClave.value = '';
+            if (errorClave) errorClave.style.display = 'none';
+
+            if (filtroAcceso) {
+                filtroAcceso.style.display = 'flex';
+            }
+        }
+
+        btnCerrarSesion?.addEventListener('click', cerrarSesionSocio);
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js');
