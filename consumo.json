@@ -1,0 +1,36 @@
+{
+  "categorias": [
+    {
+      "id": "edariak",
+      "titulo_eu": "Edariak",
+      "titulo_es": "Bebidas",
+      "productos": [
+        { "id": "ardo_ondua", "nombre_eu": "Ardo ondua (botila)", "nombre_es": "Vino Crianza (botella)", "precio": 6.50 },
+        { "id": "urteko_ardoa", "nombre_eu": "Urteko ardoa (botila)", "nombre_es": "Vino del año (botella)", "precio": 3.50 },
+        { "id": "sagardoa", "nombre_eu": "Sagardoa (botila)", "nombre_es": "Sidra (botella)", "precio": 3.20 },
+        { "id": "garagardoa", "nombre_eu": "Garagardoa", "nombre_es": "Cerveza", "precio": 1.30 },
+        { "id": "freskagarria", "nombre_eu": "Freskagarria / Gaseosa", "nombre_es": "Refresco / Gaseosa", "precio": 1.20 },
+        { "id": "ura", "nombre_eu": "Ura (botila)", "nombre_es": "Agua (botella)", "precio": 1.00 }
+      ]
+    },
+    {
+      "id": "kafea_likoreak",
+      "titulo_eu": "Kafea eta likoreak",
+      "titulo_es": "Café y licores",
+      "productos": [
+        { "id": "kafea", "nombre_eu": "Kafea / Infusioa", "nombre_es": "Café / Infusión", "precio": 0.90 },
+        { "id": "patxarana", "nombre_eu": "Patxaran kopa", "nombre_es": "Copa de patxaran", "precio": 2.20 },
+        { "id": "likorea", "nombre_eu": "Likorea", "nombre_es": "Licor", "precio": 2.20 }
+      ]
+    },
+    {
+      "id": "gastuak",
+      "titulo_eu": "Sukaldea eta bestelakoak",
+      "titulo_es": "Cocina y varios",
+      "productos": [
+        { "id": "sukaldea", "nombre_eu": "Sukalde / labe gastua", "nombre_es": "Gasto cocina / fuego", "precio": 1.50 },
+        { "id": "ogia_olioa", "nombre_eu": "Ogia / olioa / gatza", "nombre_es": "Pan / aceite / sal", "precio": 1.00 }
+      ]
+    }
+  ]
+}
