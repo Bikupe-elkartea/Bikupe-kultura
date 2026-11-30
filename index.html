@@ -105,6 +105,12 @@
                 </a>
             </li>
             <li>
+                <a href="#comanda" data-ir-a="comanda">
+                    <span class="lang-eu-only">Kontsumoak</span>
+                    <span class="lang-es-only">Consumos</span>
+                </a>
+            </li>
+            <li>
                     <button type="button" id="btn-cerrar-sesion" style="width:100%;text-align:left;background:rgba(0,0,0,0.2);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:6px;padding:0.75rem 1rem;margin-top:0.75rem;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;">
                         <span class="lang-eu-only">Saioa itxi</span>
                         <span class="lang-es-only">Cerrar sesión</span>
@@ -224,6 +230,55 @@
                 Siguiendo ese mismo espíritu, Bikupe Elkartea mantiene hoy vivo ese punto de encuentro alrededor de la mesa y la cultura, con un local renovado para seguir compartiendo momentos y cuidando la vida de nuestro pueblo.
             </p>
         </article>
+    </section>
+    <!-- VISTA 6: COMANDA / NOTA DE CONSUMOS -->
+    <section id="comanda" class="container vista-seccion">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+            <div>
+                <h2 class="titulo-seccion" style="margin:0;">
+                    <span class="lang-eu-only">Kontsumo oharra / Komanda</span>
+                    <span class="lang-es-only">Nota de consumo / Comanda</span>
+                </h2>
+                <p id="comanda-socio-info" style="margin:0.25rem 0 0;font-size:0.9rem;opacity:0.8;"></p>
+            </div>
+            <button type="button" id="btn-limpiar-comanda" style="padding:0.45rem 0.85rem;background:transparent;color:#7f1926;border:1px solid #7f1926;border-radius:4px;cursor:pointer;font-weight:600;">
+                <span class="lang-eu-only">Garbitu</span>
+                <span class="lang-es-only">Limpiar</span>
+            </button>
+        </div>
+
+        <div id="lista-consumos"></div>
+
+        <div style="margin-top:1.5rem;padding-top:1rem;border-top:2px solid #7f1926;display:flex;flex-direction:column;gap:0.85rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+                <label for="num-comensales" style="font-weight:600;">
+                    <span class="lang-eu-only">Mahaikide kopurua:</span>
+                    <span class="lang-es-only">Nº de comensales:</span>
+                </label>
+                <input type="number" id="num-comensales" min="1" value="1" style="width:80px;padding:0.4rem;border:1px solid #ccc;border-radius:4px;text-align:center;font-size:1rem;">
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:1.25rem;font-weight:bold;color:#7f1926;">
+                <span>Totala / Total:</span>
+                <span id="total-comanda">0,00 €</span>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:1rem;opacity:0.9;">
+                <span>
+                    <span class="lang-eu-only">Bakoitzak (pertsonako):</span>
+                    <span class="lang-es-only">Por persona:</span>
+                </span>
+                <span id="total-por-persona" style="font-weight:600;">0,00 €</span>
+            </div>
+
+            <button type="button" id="btn-copiar-comanda" style="width:100%;padding:0.75rem;background:#7f1926;color:#fff;border:none;border-radius:4px;font-weight:bold;font-size:1rem;cursor:pointer;">
+                <span class="lang-eu-only">Laburpena kopiatu (WhatsApp / Oharra)</span>
+                <span class="lang-es-only">Copiar resumen (WhatsApp / Nota)</span>
+            </button>
+            <p id="aviso-copiado" style="display:none;margin:0;text-align:center;color:#2e6f40;font-weight:600;font-size:0.9rem;">
+                Kopiatuta! / ¡Resumen copiado al portapapeles!
+            </p>
+        </div>
     </section>
 
     <footer class="footer">
@@ -359,6 +414,167 @@
                 inputClave.focus();
             }
         });
+        // 2. CALCULADORA DE CONSUMOS (consumos.json)
+        // Pega aquí el bloque JavaScript que lee consumos.json y calcula la nota
+        const listaConsumosEl = document.getElementById('lista-consumos');
+        const totalComandaEl = document.getElementById('total-comanda');
+        const totalPorPersonaEl = document.getElementById('total-por-persona');
+        const numComensalesInput = document.getElementById('num-comensales');
+        const btnLimpiarComanda = document.getElementById('btn-limpiar-comanda');
+        const btnCopiarComanda = document.getElementById('btn-copiar-comanda');
+        const avisoCopiadoEl = document.getElementById('aviso-copiado');
+        const comandaSocioInfo = document.getElementById('comanda-socio-info');
+
+        let catalogoConsumos = [];
+        let cantidadesComanda = JSON.parse(localStorage.getItem('bikupe_comanda') || '{}');
+
+        function formatearEuros(valor) {
+            return valor.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function actualizarSocioEnComanda() {
+            const socio = sessionStorage.getItem('bikupe_num_socio') || localStorage.getItem('bikupe_socio_recordado');
+            if (comandaSocioInfo) {
+                comandaSocioInfo.textContent = socio
+                    ? `Bazkide zk. / Socio nº ${socio}`
+                    : '';
+            }
+        }
+
+        function recalcularTotalesComanda() {
+            let total = 0;
+            catalogoConsumos.forEach(cat => {
+                cat.productos.forEach(prod => {
+                    const cant = cantidadesComanda[prod.id] || 0;
+                    total += cant * prod.precio;
+                });
+            });
+
+            const comensales = Math.max(1, parseInt(numComensalesInput?.value || '1', 10));
+            const porPersona = total / comensales;
+
+            if (totalComandaEl) totalComandaEl.textContent = formatearEuros(total);
+            if (totalPorPersonaEl) totalPorPersonaEl.textContent = formatearEuros(porPersona);
+
+            localStorage.setItem('bikupe_comanda', JSON.stringify(cantidadesComanda));
+        }
+
+        function pintarConsumos() {
+            if (!listaConsumosEl) return;
+            listaConsumosEl.innerHTML = '';
+
+            catalogoConsumos.forEach(cat => {
+                const bloque = document.createElement('div');
+                bloque.style.marginBottom = '1.25rem';
+
+                const titulo = document.createElement('h3');
+                titulo.style.cssText = 'font-size:1.05rem;margin:0 0 0.6rem;padding-bottom:0.3rem;border-bottom:1px solid #d8d0c5;color:#2E2A28;';
+                titulo.innerHTML = `<span class="lang-eu-only">${cat.titulo_eu}</span><span class="lang-es-only">${cat.titulo_es}</span>`;
+                bloque.appendChild(titulo);
+
+                cat.productos.forEach(prod => {
+                    const cant = cantidadesComanda[prod.id] || 0;
+                    const fila = document.createElement('div');
+                    fila.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0;gap:0.5rem;border-bottom:1px dashed #e6dfd5;';
+
+                    fila.innerHTML = `
+                        <div style="flex:1;">
+                            <div style="font-weight:500;">
+                                <span class="lang-eu-only">${prod.nombre_eu}</span>
+                                <span class="lang-es-only">${prod.nombre_es}</span>
+                            </div>
+                            <div style="font-size:0.85rem;opacity:0.75;">${formatearEuros(prod.precio)}</div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;">
+                            <button type="button" data-accion="restar" data-id="${prod.id}" style="width:32px;height:32px;border:1px solid #7f1926;background:#fff;color:#7f1926;border-radius:4px;font-weight:bold;cursor:pointer;">-</button>
+                            <span id="cant-${prod.id}" style="min-width:24px;text-align:center;font-weight:bold;">${cant}</span>
+                            <button type="button" data-accion="sumar" data-id="${prod.id}" style="width:32px;height:32px;border:none;background:#7f1926;color:#fff;border-radius:4px;font-weight:bold;cursor:pointer;">+</button>
+                        </div>
+                    `;
+                    bloque.appendChild(fila);
+                });
+
+                listaConsumosEl.appendChild(bloque);
+            });
+
+            recalcularTotalesComanda();
+        }
+
+        listaConsumosEl?.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-id]');
+            if (!btn) return;
+
+            const id = btn.dataset.id;
+            const accion = btn.dataset.accion;
+            const actual = cantidadesComanda[id] || 0;
+
+            if (accion === 'sumar') {
+                cantidadesComanda[id] = actual + 1;
+            } else if (accion === 'restar' && actual > 0) {
+                cantidadesComanda[id] = actual - 1;
+                if (cantidadesComanda[id] === 0) delete cantidadesComanda[id];
+            }
+
+            const spanCant = document.getElementById(`cant-${id}`);
+            if (spanCant) spanCant.textContent = cantidadesComanda[id] || 0;
+            recalcularTotalesComanda();
+        });
+
+        numComensalesInput?.addEventListener('input', recalcularTotalesComanda);
+
+        btnLimpiarComanda?.addEventListener('click', () => {
+            cantidadesComanda = {};
+            localStorage.removeItem('bikupe_comanda');
+            if (numComensalesInput) numComensalesInput.value = '1';
+            pintarConsumos();
+        });
+
+        btnCopiarComanda?.addEventListener('click', async () => {
+            const socio = sessionStorage.getItem('bikupe_num_socio') || localStorage.getItem('bikupe_socio_recordado') || '-';
+            const fecha = new Date().toLocaleDateString('es-ES');
+            const lineas = [`Bikupe Elkartea (${fecha}) — Socio nº ${socio}`];
+
+            catalogoConsumos.forEach(cat => {
+                cat.productos.forEach(prod => {
+                    const cant = cantidadesComanda[prod.id] || 0;
+                    if (cant > 0) {
+                        lineas.push(`- ${cant}x ${prod.nombre_eu} / ${prod.nombre_es}: ${formatearEuros(cant * prod.precio)}`);
+                    }
+                });
+            });
+
+            if (lineas.length === 1) return;
+
+            lineas.push(`Total: ${totalComandaEl?.textContent || '0,00 €'}`);
+            const comensales = Math.max(1, parseInt(numComensalesInput?.value || '1', 10));
+            if (comensales > 1) {
+                lineas.push(`Por persona (${comensales}): ${totalPorPersonaEl?.textContent || '0,00 €'}`);
+            }
+
+            try {
+                await navigator.clipboard.writeText(lineas.join('\n'));
+                if (avisoCopiadoEl) {
+                    avisoCopiadoEl.style.display = 'block';
+                    setTimeout(() => { avisoCopiadoEl.style.display = 'none'; }, 2500);
+                }
+            } catch (err) {
+                alert(lineas.join('\n'));
+            }
+        });
+
+        fetch('consumo.json')
+            .then(res => res.json())
+            .then(data => {
+                catalogoConsumos = data.categorias || [];
+                actualizarSocioEnComanda();
+                pintarConsumos();
+            })
+            .catch(err => console.error('Error cargando consumos.json:', err));
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
 
         // --> AQUÍ VA LO NUEVO (Cerrar sesión) <--
         function cerrarSesionSocio() {
