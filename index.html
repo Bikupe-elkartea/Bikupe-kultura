@@ -11,7 +11,37 @@
     <link rel="apple-touch-icon" href="icon-512.png">
 </head>
 <body>
+<!-- Filtro de acceso para socios -->
+    <div id="filtro-acceso" style="position:fixed;inset:0;background:#2E2A28;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem;">
+        <form id="form-acceso" style="background:#7f1926;padding:2rem;border-radius:8px;max-width:380px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+            <h2 style="margin-bottom:0.5rem;">Bikupe Elkartea</h2>
+            <p style="margin-bottom:1.25rem;font-size:0.95rem;opacity:0.92;">
+                Bazkide zenbakia eta pasahitza / Nº de socio y contraseña
+            </p>
 
+            <div style="text-align:left;margin-bottom:0.9rem;">
+                <label for="input-socio" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                    Bazkide zk. / Nº de socio
+                </label>
+                <input type="number" id="input-socio" min="1" required placeholder="Adib. / Ej. 45" style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+            </div>
+
+            <div style="text-align:left;margin-bottom:1.1rem;">
+                <label for="input-clave" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                    Pasahitza / Contraseña
+                </label>
+                <input type="password" id="input-clave" required style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+            </div>
+
+            <button type="submit" style="width:100%;padding:0.75rem;background:#faf7f2;color:#7f1926;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">
+                Sartu / Entrar
+            </button>
+
+            <p id="error-clave" style="display:none;margin-top:0.85rem;color:#ffd6dc;font-size:0.88rem;">
+                Datu okerrak / Número de socio o contraseña incorrectos
+            </p>
+        </form>
+    </div>
     <!-- Barra superior -->
     <nav class="navbar">
         <div class="nav-izq">
@@ -212,6 +242,51 @@
     </footer>
 
     <script>
+        // Filtro de acceso por número de socio + contraseña común
+        const CLAVE_SOCIOS = 'bikupe2026';
+
+        // Lista genérica de 100 socios activos (sustituir por los definitivos)
+        const SOCIOS_ACTIVOS = new Set([
+            1, 2, 4, 5, 7, 8, 10, 11, 13, 14,
+            16, 18, 19, 21, 22, 24, 25, 27, 29, 30,
+            32, 33, 35, 36, 38, 40, 41, 43, 45, 46,
+            48, 49, 51, 53, 54, 56, 58, 59, 61, 63,
+            64, 66, 68, 70, 71, 73, 75, 76, 78, 80,
+            82, 83, 85, 87, 89, 90, 92, 94, 95, 97,
+            99, 101, 103, 104, 106, 108, 110, 112, 113, 115,
+            117, 119, 121, 122, 124, 126, 128, 130, 132, 134,
+            136, 138, 140, 142, 144, 146, 148, 150, 152, 154,
+            156, 158, 160, 163, 166, 169, 172, 175, 178, 180
+        ]);
+
+        const filtroAcceso = document.getElementById('filtro-acceso');
+        const formAcceso = document.getElementById('form-acceso');
+        const inputSocio = document.getElementById('input-socio');
+        const inputClave = document.getElementById('input-clave');
+        const errorClave = document.getElementById('error-clave');
+
+        if (sessionStorage.getItem('bikupe_acceso_ok') === '1' && filtroAcceso) {
+            filtroAcceso.style.display = 'none';
+        }
+
+        formAcceso?.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const numSocio = Number(inputSocio.value.trim());
+            const esSocioValido = Number.isInteger(numSocio) && SOCIOS_ACTIVOS.has(numSocio);
+            const esClaveValida = inputClave.value === CLAVE_SOCIOS;
+
+            if (esSocioValido && esClaveValida) {
+                sessionStorage.setItem('bikupe_acceso_ok', '1');
+                sessionStorage.setItem('bikupe_num_socio', String(numSocio));
+                filtroAcceso.style.display = 'none';
+                errorClave.style.display = 'none';
+            } else {
+                errorClave.style.display = 'block';
+                inputClave.value = '';
+                inputClave.focus();
+            }
+        });
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js');
