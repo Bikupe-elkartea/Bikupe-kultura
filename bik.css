@@ -231,7 +231,7 @@ body.lang-es .lang-es-only {
 /* Azala / Hero */
 .hero {
     background: linear-gradient(rgba(99, 122, 109, 0.86), rgba(127, 25, 38, 0.90)), 
-                url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80') center/cover;
+                url('IMG_2785.jpg') center/cover;
     color: var(--color-blanco);
     text-align: center;
     padding: 4.5rem 1.5rem;
