@@ -120,7 +120,7 @@
         </ul>
     </aside>
 
-    <!-- VISTA 1: INICIO / PORTADA + NOVEDADES + HISTORIA -->
+    <!-- VISTA 1: INICIO / PORTADA + NOVEDADES + TABLÓN -->
     <div id="hasiera" class="vista-seccion seccion-activa">
         <header class="hero">
             <h1>Bikupe Elkartea</h1>
@@ -151,6 +151,33 @@
                 </a>
             </div>
             <div id="lista-noticias-portada" class="grid-noticias"></div>
+        </section>
+
+        <!-- Bloque de tablón de carteles en portada -->
+        <section id="portada-tablon" class="container portada-noticias" style="margin-top: 2rem;">
+            <div class="cabecera-bloque">
+                <h2 class="titulo-seccion lang-eu-only">Iragarki Taula / Kartelak</h2>
+                <h2 class="titulo-seccion lang-es-only">Tablón de Anuncios / Carteles</h2>
+                <a href="#ekitaldiak" data-ir-a="ekitaldiak" class="enlace-ver-mas">
+                    <span class="lang-eu-only">Ekitaldi guztiak →</span>
+                    <span class="lang-es-only">Ver todos los actos →</span>
+                </a>
+            </div>
+
+            <div id="carrusel-tablon" style="position:relative;background:#faf7f2;border:1px solid #e2d9cc;border-radius:8px;padding:1rem;text-align:center;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+                    <button type="button" id="btn-cartel-prev" aria-label="Aurrekoa / Anterior" style="padding:0.55rem 0.85rem;background:#7f1926;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">‹</button>
+
+                    <div style="flex:1;max-width:520px;margin:0 auto;">
+                        <img id="imagen-cartel-actual" src="" alt="Kartela / Cartel" style="width:100%;max-height:460px;object-fit:contain;border-radius:6px;display:block;margin:0 auto;">
+                        <p id="pie-cartel-actual" style="margin:0.65rem 0 0;font-size:0.9rem;opacity:0.85;"></p>
+                    </div>
+
+                    <button type="button" id="btn-cartel-next" aria-label="Hurrengoa / Siguiente" style="padding:0.55rem 0.85rem;background:#7f1926;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">›</button>
+                </div>
+
+                <div id="indicadores-tablon" style="display:flex;justify-content:center;gap:0.4rem;margin-top:0.85rem;flex-wrap:wrap;"></div>
+            </div>
         </section>
     </div>
 
@@ -249,11 +276,11 @@
             </button>
         </div>
         <p class="aviso-comanda lang-eu-only" style="margin:0.5rem 0 1rem;padding:0.65rem 0.85rem;background:#faf7f2;border-left:3px solid #7f1926;border-radius:4px;font-size:0.88rem;line-height:1.4;">
-    Atal hau <strong>informatiboa eta erreferentziazkoa</strong> baino ez da: ordaintzeko unean prezioak aldatuta egon daitezke. Mahaian zaudela lagunei bakoitzak zenbat jarri behar duen azkar kalkulatzeko eta abisatzeko balio du, mahaitik altxatu beharrik gabe.
-</p>
-<p class="aviso-comanda lang-es-only" style="margin:0.5rem 0 1rem;padding:0.65rem 0.85rem;background:#faf7f2;border-left:3px solid #7f1926;border-radius:4px;font-size:0.88rem;line-height:1.4;">
-    Esta pestaña es <strong>meramente informativa y de referencia</strong>: a la hora de pagar los precios pueden haber cambiado. Sirve para tener una referencia y poder informar a tus amigos con los que estás comiendo de cuánto sale cada cosa sin tener que levantarte de la mesa.
-</p>
+            Atal hau <strong>informatiboa eta erreferentziazkoa</strong> baino ez da: ordaintzeko unean prezioak aldatuta egon daitezke. Mahaian zaudela lagunei bakoitzak zenbat jarri behar duen azkar kalkulatzeko eta abisatzeko balio du, mahaitik altxatu beharrik gabe.
+        </p>
+        <p class="aviso-comanda lang-es-only" style="margin:0.5rem 0 1rem;padding:0.65rem 0.85rem;background:#faf7f2;border-left:3px solid #7f1926;border-radius:4px;font-size:0.88rem;line-height:1.4;">
+            Esta pestaña es <strong>meramente informativa y de referencia</strong>: a la hora de pagar los precios pueden haber cambiado. Sirve para tener una referencia y poder informar a tus amigos con los que estás comiendo de cuánto sale cada cosa sin tener que levantarte de la mesa.
+        </p>
 
         <div id="lista-consumos"></div>
 
@@ -322,18 +349,7 @@
         const CLAVE_SOCIOS = 'bikupe2026';
         const DURACION_SESION_MS = 60 * 60 * 1000; // 1 hora
 
-        // Lista genérica de socios activos (sustituir por los definitivos)
         const SOCIOS_ACTIVOS = new Set([
-            //2, 4, 5, 7, 8, 10, 11, 12, 14, 17,
-            //19, 22, 23, 24, 26, 27, 30, 31, 37, 38,
-            //40, 42, 47, 50, 51, 54, 59, 65, 70, 79,
-            // 81, 85, 86, 88, 93, 94, 97, 100, 103,
-            //105, 108, 109, 110, 112, 113, 115, 116, 117, 121,
-            //124, 125, 126, 130, 131, 134, 139, 141, 144, 145,
-            //146, 147, 149, 150, 151, 152, 153, 154, 156, 158,
-            //159, 160, 161, 163, 164, 165, 166, 168, 169, 170,
-            //171, 172, 173, 174, 175, 176, 177, 178, 179, 180,
-            //181, 182, 183, 184, 185, 186, 187
             141, 153, 86, 145
         ]);
 
@@ -809,6 +825,97 @@
         }
 
         cargarDatosSociedad();
+
+        // ==========================================
+        // TABLÓN DE CARTELES DESDE tablon.json
+        // ==========================================
+        let cartelesTablon = [];
+        let indiceCartel = 0;
+
+        const seccionTablon = document.getElementById('portada-tablon');
+        const imgCartel = document.getElementById('imagen-cartel-actual');
+        const pieCartel = document.getElementById('pie-cartel-actual');
+        const btnCartelPrev = document.getElementById('btn-cartel-prev');
+        const btnCartelNext = document.getElementById('btn-cartel-next');
+        const indicadoresTablon = document.getElementById('indicadores-tablon');
+
+        function esIdiomaEs() {
+            return document.body.classList.contains('lang-es');
+        }
+
+        function renderizarCartel() {
+            if (!seccionTablon || !imgCartel) return;
+
+            if (!cartelesTablon.length) {
+                seccionTablon.style.display = 'none';
+                return;
+            }
+
+            seccionTablon.style.display = '';
+            indiceCartel = ((indiceCartel % cartelesTablon.length) + cartelesTablon.length) % cartelesTablon.length;
+            const actual = cartelesTablon[indiceCartel];
+
+            imgCartel.src = actual.src;
+            imgCartel.alt = esIdiomaEs()
+                ? (actual.pie_es || 'Cartel')
+                : (actual.pie_eu || 'Kartela');
+
+            if (pieCartel) {
+                const texto = esIdiomaEs() ? actual.pie_es : actual.pie_eu;
+                pieCartel.textContent = texto
+                    ? `${texto} (${indiceCartel + 1}/${cartelesTablon.length})`
+                    : `${indiceCartel + 1}/${cartelesTablon.length}`;
+            }
+
+            if (indicadoresTablon) {
+                indicadoresTablon.innerHTML = cartelesTablon.map((_, idx) => `
+                    <button
+                        type="button"
+                        data-ir-cartel="${idx}"
+                        aria-label="Cartel ${idx + 1}"
+                        style="width:10px;height:10px;border-radius:50%;border:none;padding:0;cursor:pointer;background:${idx === indiceCartel ? '#7f1926' : '#cfc5b8'};"
+                    ></button>
+                `).join('');
+            }
+        }
+
+        async function cargarTablon() {
+            try {
+                const respuesta = await fetch(`./tablon.json?v=${Date.now()}`, { cache: 'no-store' });
+                if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+                const data = await respuesta.json();
+                cartelesTablon = Array.isArray(data) ? data : (data.carteles || []);
+                indiceCartel = 0;
+                renderizarCartel();
+            } catch (error) {
+                console.error('Error cargando tablon.json:', error);
+                if (seccionTablon) seccionTablon.style.display = 'none';
+            }
+        }
+
+        btnCartelPrev?.addEventListener('click', () => {
+            if (!cartelesTablon.length) return;
+            indiceCartel -= 1;
+            renderizarCartel();
+        });
+
+        btnCartelNext?.addEventListener('click', () => {
+            if (!cartelesTablon.length) return;
+            indiceCartel += 1;
+            renderizarCartel();
+        });
+
+        indicadoresTablon?.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-ir-cartel]');
+            if (!btn) return;
+            indiceCartel = Number(btn.dataset.irCartel);
+            renderizarCartel();
+        });
+
+        btnEu?.addEventListener('click', renderizarCartel);
+        btnEs?.addEventListener('click', renderizarCartel);
+
+        cargarTablon();
     </script>
 </body>
 </html>
