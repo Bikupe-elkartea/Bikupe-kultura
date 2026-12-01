@@ -1,0 +1,19 @@
+{
+  "carteles": [
+    {
+      "src": "carteles/0C6EDCF3-9B32-419E-8D66-83A421B7036A.jpg",
+      "pie_eu": "Azken kontzertua",
+      "pie_es": "Ultimo concierto"
+    },
+    {
+      "src": "6773AD16-D35D-43BA-B983-1377144B7959.jpg",
+      "pie_eu": "Manifesazio nazionala",
+      "pie_es": "Manifestacion nacional"
+    },
+    {
+      "src": "48A2C3D0-560B-4709-8283-729DC9CFF19C.jpg",
+      "pie_eu": "Mapa eguneratua",
+      "pie_es": "Mapa actualizado"
+    }
+  ]
+}
