@@ -3,13 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/javascript.js to edit this template
  */
 
-const CACHE_NAME = 'bikupe-v3';
+const CACHE_NAME = 'bikupe-v4';
 const ARCHIVOS_BASE = [
   './',
   './index.html',
   './bik.css',
   './manifest.json',
   './datos.json',
+  './consumo.json',
   './icon-192.png',
   './icon-512.png',
   './KumbhSans-VariableFont_YOPQ,wght.ttf'
