@@ -827,12 +827,15 @@
         cargarDatosSociedad();
 
         // ==========================================
-        // TABLÓN DE CARTELES DESDE tablon.json
+        // TABLÓN DE CARTELES DESDE tablon.json (AUTO)
         // ==========================================
         let cartelesTablon = [];
         let indiceCartel = 0;
+        let intervaloTablon = null;
+        const INTERVALO_MS = 5000; // 5 segundos por cartel (puedes cambiarlo)
 
         const seccionTablon = document.getElementById('portada-tablon');
+        const carruselTablon = document.getElementById('carrusel-tablon');
         const imgCartel = document.getElementById('imagen-cartel-actual');
         const pieCartel = document.getElementById('pie-cartel-actual');
         const btnCartelPrev = document.getElementById('btn-cartel-prev');
@@ -843,11 +846,29 @@
             return document.body.classList.contains('lang-es');
         }
 
+        function detenerPaseAutomatico() {
+            if (intervaloTablon) {
+                clearInterval(intervaloTablon);
+                intervaloTablon = null;
+            }
+        }
+
+        function iniciarPaseAutomatico() {
+            detenerPaseAutomatico();
+            if (cartelesTablon.length <= 1 || document.hidden) return;
+
+            intervaloTablon = setInterval(() => {
+                indiceCartel += 1;
+                renderizarCartel();
+            }, INTERVALO_MS);
+        }
+
         function renderizarCartel() {
             if (!seccionTablon || !imgCartel) return;
 
             if (!cartelesTablon.length) {
                 seccionTablon.style.display = 'none';
+                detenerPaseAutomatico();
                 return;
             }
 
@@ -887,9 +908,11 @@
                 cartelesTablon = Array.isArray(data) ? data : (data.carteles || []);
                 indiceCartel = 0;
                 renderizarCartel();
+                iniciarPaseAutomatico();
             } catch (error) {
                 console.error('Error cargando tablon.json:', error);
                 if (seccionTablon) seccionTablon.style.display = 'none';
+                detenerPaseAutomatico();
             }
         }
 
@@ -897,12 +920,14 @@
             if (!cartelesTablon.length) return;
             indiceCartel -= 1;
             renderizarCartel();
+            iniciarPaseAutomatico();
         });
 
         btnCartelNext?.addEventListener('click', () => {
             if (!cartelesTablon.length) return;
             indiceCartel += 1;
             renderizarCartel();
+            iniciarPaseAutomatico();
         });
 
         indicadoresTablon?.addEventListener('click', (e) => {
@@ -910,6 +935,18 @@
             if (!btn) return;
             indiceCartel = Number(btn.dataset.irCartel);
             renderizarCartel();
+            iniciarPaseAutomatico();
+        });
+
+        carruselTablon?.addEventListener('mouseenter', detenerPaseAutomatico);
+        carruselTablon?.addEventListener('mouseleave', iniciarPaseAutomatico);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                detenerPaseAutomatico();
+            } else {
+                iniciarPaseAutomatico();
+            }
         });
 
         btnEu?.addEventListener('click', renderizarCartel);
