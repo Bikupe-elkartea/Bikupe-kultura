@@ -131,4 +131,14 @@
       "titulo_es": "Sociedad y cocina",
       "productos": [
         { "id": "aceite-girasol-1-4-litro", "nombre_eu": "Ekilore-olioa 1/4 litro", "nombre_es": "Aceite girasol 1/4 litro", "precio": 1.50 },
-        { "id": "aceite-oliva-1-4-litro", "nombre_eu": "Oliba-olioa 1/4 litro", "nombre_es": "Aceite oliva 1/4 litro", "
+        { "id": "aceite-oliva-1-4-litro", "nombre_eu": "Oliba-olioa 1/4 litro", "nombre_es": "Aceite oliva 1/4 litro", "precio": 3.00 },
+        { "id": "tupper-1l", "nombre_eu": "Tupperra 1L", "nombre_es": "Tupper 1L", "precio": 0.50 },
+        { "id": "tupper-2l", "nombre_eu": "Tupperra 2L", "nombre_es": "Tupper 2L", "precio": 1.00 },
+        { "id": "comensal", "nombre_eu": "Mahaikidea", "nombre_es": "Comensal", "precio": 1.00 },
+        { "id": "descorche", "nombre_eu": "Bortxaketa / Descorche", "nombre_es": "Descorche", "precio": 2.00 },
+        { "id": "aperitivos", "nombre_eu": "Aperitiboak", "nombre_es": "Aperitivos", "precio": 1.00 },
+        { "id": "cumpleanos-merienda", "nombre_eu": "Urtebetetzea (askaria)", "nombre_es": "Cumpleaños (merienda)", "precio": 7.00 }
+      ]
+    }
+  ]
+}
