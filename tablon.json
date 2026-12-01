@@ -6,12 +6,12 @@
       "pie_es": "Ultimo concierto"
     },
     {
-      "src": "cartel3.jpg",
+      "src": "carteles/cartel3.jpg",
       "pie_eu": "Manifesazio nazionala",
       "pie_es": "Manifestacion nacional"
     },
     {
-      "src": "cartel2.jpg",
+      "src": "carteles/cartel2.jpg",
       "pie_eu": "Mapa eguneratua",
       "pie_es": "Mapa actualizado"
     }
