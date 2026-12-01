@@ -1,36 +1,134 @@
 {
   "categorias": [
     {
-      "id": "edariak",
-      "titulo_eu": "Edariak",
-      "titulo_es": "Bebidas",
+      "id": "vinos-sidra",
+      "titulo_eu": "Ardoak, sagardoa eta kalimotxoa",
+      "titulo_es": "Vinos, sidra y kalimotxo",
       "productos": [
-        { "id": "ardo_ondua", "nombre_eu": "Ardo ondua (botila)", "nombre_es": "Vino Crianza (botella)", "precio": 6.50 },
-        { "id": "urteko_ardoa", "nombre_eu": "Urteko ardoa (botila)", "nombre_es": "Vino del año (botella)", "precio": 3.50 },
-        { "id": "sagardoa", "nombre_eu": "Sagardoa (botila)", "nombre_es": "Sidra (botella)", "precio": 3.20 },
-        { "id": "garagardoa", "nombre_eu": "Garagardoa", "nombre_es": "Cerveza", "precio": 1.30 },
-        { "id": "freskagarria", "nombre_eu": "Freskagarria / Gaseosa", "nombre_es": "Refresco / Gaseosa", "precio": 1.20 },
-        { "id": "ura", "nombre_eu": "Ura (botila)", "nombre_es": "Agua (botella)", "precio": 1.00 }
+        { "id": "pago-cirsus-botella", "nombre_eu": "Pago de Cirsus botila", "nombre_es": "Pago de Cirsus botella", "precio": 12.00 },
+        { "id": "pago-cirsus", "nombre_eu": "Pago de Cirsus", "nombre_es": "Pago de Cirsus", "precio": 2.40 },
+        { "id": "inurrieta-400-botella", "nombre_eu": "Inurrieta 400 botila", "nombre_es": "Inurrieta 400 botella", "precio": 11.00 },
+        { "id": "inurrieta-400", "nombre_eu": "Inurrieta 400", "nombre_es": "Inurrieta 400", "precio": 2.20 },
+        { "id": "castillo-monjardin-botella", "nombre_eu": "Castillo de Monjardín botila", "nombre_es": "Castillo de Monjardín botella", "precio": 8.00 },
+        { "id": "castillo-monjardin", "nombre_eu": "Castillo de Monjardín", "nombre_es": "Castillo de Monjardín", "precio": 1.60 },
+        { "id": "tinto-esquilache-botella", "nombre_eu": "Beltza Esquilache botila", "nombre_es": "Tinto Esquilache botella", "precio": 4.50 },
+        { "id": "tinto-esquilache", "nombre_eu": "Beltza Esquilache", "nombre_es": "Tinto Esquilache", "precio": 0.90 },
+        { "id": "botella-rosado-galcibar", "nombre_eu": "Gorri Galcibar botila", "nombre_es": "Botella rosado Galcibar", "precio": 6.50 },
+        { "id": "rosado-galcibar", "nombre_eu": "Gorri Galcibar", "nombre_es": "Rosado Galcibar", "precio": 1.30 },
+        { "id": "botella-b-rueda", "nombre_eu": "Ruedako zuri botila", "nombre_es": "Botella blanco de Rueda", "precio": 6.50 },
+        { "id": "blanco-de-rueda", "nombre_eu": "Ruedako zuria", "nombre_es": "Blanco de Rueda", "precio": 1.30 },
+        { "id": "botella-txakoli", "nombre_eu": "Txakolin botila", "nombre_es": "Botella txakoli", "precio": 10.00 },
+        { "id": "txakoli", "nombre_eu": "Txakolina", "nombre_es": "Txakoli", "precio": 2.00 },
+        { "id": "botella-sidra", "nombre_eu": "Sagardo botila", "nombre_es": "Botella sidra", "precio": 3.30 },
+        { "id": "kalimotxo", "nombre_eu": "Kalimotxoa", "nombre_es": "Kalimotxo", "precio": 2.20 }
       ]
     },
     {
-      "id": "kafea_likoreak",
-      "titulo_eu": "Kafea eta likoreak",
-      "titulo_es": "Café y licores",
+      "id": "cervezas",
+      "titulo_eu": "Garagardoak",
+      "titulo_es": "Cervezas",
       "productos": [
-        { "id": "kafea", "nombre_eu": "Kafea / Infusioa", "nombre_es": "Café / Infusión", "precio": 0.90 },
-        { "id": "patxarana", "nombre_eu": "Patxaran kopa", "nombre_es": "Copa de patxaran", "precio": 2.20 },
-        { "id": "likorea", "nombre_eu": "Likorea", "nombre_es": "Licor", "precio": 2.20 }
+        { "id": "cerveza-mahou-5", "nombre_eu": "Mahou 5* garagardoa", "nombre_es": "Cerveza Mahou 5*", "precio": 1.70 },
+        { "id": "cerveza-sin-alcohol", "nombre_eu": "Alkoholik gabeko garagardoa", "nombre_es": "Cerveza sin alcohol", "precio": 2.00 },
+        { "id": "cerveza-con-limon", "nombre_eu": "Limoi-garagardoa", "nombre_es": "Cerveza con limón", "precio": 2.00 },
+        { "id": "cerveza-sin-gluten", "nombre_eu": "Glutenik gabeko garagardoa", "nombre_es": "Cerveza sin gluten", "precio": 2.50 }
       ]
     },
     {
-      "id": "gastuak",
-      "titulo_eu": "Sukaldea eta bestelakoak",
-      "titulo_es": "Cocina y varios",
+      "id": "refrescos-zumos-agua",
+      "titulo_eu": "Freskagarriak, urak, zukuak eta irabiatuak",
+      "titulo_es": "Refrescos, aguas, zumos y batidos",
       "productos": [
-        { "id": "sukaldea", "nombre_eu": "Sukalde / labe gastua", "nombre_es": "Gasto cocina / fuego", "precio": 1.50 },
-        { "id": "ogia_olioa", "nombre_eu": "Ogia / olioa / gatza", "nombre_es": "Pan / aceite / sal", "precio": 1.00 }
+        { "id": "botella-de-agua", "nombre_eu": "Ur botila", "nombre_es": "Botella de agua", "precio": 0.50 },
+        { "id": "botella-gaseosa", "nombre_eu": "Gasosa botila", "nombre_es": "Botella gaseosa", "precio": 1.00 },
+        { "id": "mosto", "nombre_eu": "Mustoa", "nombre_es": "Mosto", "precio": 1.20 },
+        { "id": "batido-chocolate", "nombre_eu": "Txokolate-irabiatua", "nombre_es": "Batido chocolate", "precio": 1.20 },
+        { "id": "batido-vainilla", "nombre_eu": "Bainilla-irabiatua", "nombre_es": "Batido vainilla", "precio": 1.20 },
+        { "id": "pago-naranja", "nombre_eu": "Laranja-zukua (Pago)", "nombre_es": "Pago naranja", "precio": 1.60 },
+        { "id": "pago-pina", "nombre_eu": "Anana-zukua (Pago)", "nombre_es": "Pago piña", "precio": 1.60 },
+        { "id": "pago-melocoton", "nombre_eu": "Melokotoi-zukua (Pago)", "nombre_es": "Pago melocotón", "precio": 1.60 },
+        { "id": "pago-ace", "nombre_eu": "ACE zukua (Pago)", "nombre_es": "Pago ACE", "precio": 1.60 },
+        { "id": "tonica", "nombre_eu": "Tonika", "nombre_es": "Tónica", "precio": 1.50 },
+        { "id": "bitter-kas", "nombre_eu": "Bitter Kas", "nombre_es": "Bitter Kas", "precio": 1.50 },
+        { "id": "coca-cola", "nombre_eu": "Coca-Cola", "nombre_es": "Coca-Cola", "precio": 1.50 },
+        { "id": "koka-kola-2-litro", "nombre_eu": "Coca-Cola 2 litro", "nombre_es": "Coca-Cola 2 litro", "precio": 2.50 },
+        { "id": "kas-limon", "nombre_eu": "Kas Limoi", "nombre_es": "Kas Limón", "precio": 1.50 },
+        { "id": "kas-limon-2-litro", "nombre_eu": "Kas Limoi 2 litro", "nombre_es": "Kas Limón 2 litro", "precio": 2.50 },
+        { "id": "kas-naranja", "nombre_eu": "Kas Laranja", "nombre_es": "Kas Naranja", "precio": 1.50 },
+        { "id": "kas-naranja-2-litro", "nombre_eu": "Kas Laranja 2 litro", "nombre_es": "Kas Naranja 2 litro", "precio": 2.50 },
+        { "id": "nestea", "nombre_eu": "Nestea", "nombre_es": "Nestea", "precio": 1.60 }
       ]
-    }
-  ]
-}
+    },
+    {
+      "id": "licores-combinados",
+      "titulo_eu": "Likoreak, bermutak eta kopak",
+      "titulo_es": "Licores, vermuts y combinados",
+      "productos": [
+        { "id": "martini-rojo", "nombre_eu": "Martini gorria", "nombre_es": "Martini rojo", "precio": 1.50 },
+        { "id": "botella-martini-rojo", "nombre_eu": "Martini gorri botila", "nombre_es": "Botella Martini rojo", "precio": 16.00 },
+        { "id": "martini-blanco", "nombre_eu": "Martini zuria", "nombre_es": "Martini blanco", "precio": 1.50 },
+        { "id": "botella-martini-blanco", "nombre_eu": "Martini zuri botila", "nombre_es": "Botella Martini blanco", "precio": 16.00 },
+        { "id": "patxaran", "nombre_eu": "Patxarana", "nombre_es": "Patxarán", "precio": 1.60 },
+        { "id": "botella-patxaran", "nombre_eu": "Patxaran botila", "nombre_es": "Botella patxarán", "precio": 14.00 },
+        { "id": "moscatel-otxoa", "nombre_eu": "Moscatel Otxoa", "nombre_es": "Moscatel Otxoa", "precio": 3.50 },
+        { "id": "botella-moscatel-otxoa", "nombre_eu": "Moscatel Otxoa botila", "nombre_es": "Botella Moscatel Otxoa", "precio": 18.00 },
+        { "id": "conac", "nombre_eu": "Koñaka", "nombre_es": "Coñac", "precio": 2.00 },
+        { "id": "botella-conac", "nombre_eu": "Koñak botila", "nombre_es": "Botella coñac", "precio": 20.00 },
+        { "id": "txupitos", "nombre_eu": "Txupitoak", "nombre_es": "Txupitos", "precio": 1.00 },
+        { "id": "licor-manzana", "nombre_eu": "Sagar-likorea", "nombre_es": "Licor manzana", "precio": 2.20 },
+        { "id": "botella-licor-manzana", "nombre_eu": "Sagar-likore botila", "nombre_es": "Botella licor manzana", "precio": 18.00 },
+        { "id": "licor-melocoton", "nombre_eu": "Melokotoi-likorea", "nombre_es": "Licor melocotón", "precio": 2.20 },
+        { "id": "botella-licor-melocoton", "nombre_eu": "Melokotoi-likore botila", "nombre_es": "Botella licor melocotón", "precio": 18.00 },
+        { "id": "licor-pinato", "nombre_eu": "Piñato likorea", "nombre_es": "Licor Piñato", "precio": 2.20 },
+        { "id": "botella-licor-pinato", "nombre_eu": "Piñato likore botila", "nombre_es": "Botella licor Piñato", "precio": 18.00 },
+        { "id": "licor-43", "nombre_eu": "Licor 43", "nombre_es": "Licor 43", "precio": 3.50 },
+        { "id": "botella-licor-43", "nombre_eu": "Licor 43 botila", "nombre_es": "Botella Licor 43", "precio": 26.00 },
+        { "id": "baileys", "nombre_eu": "Baileys", "nombre_es": "Baileys", "precio": 3.50 },
+        { "id": "botella-baileys", "nombre_eu": "Baileys botila", "nombre_es": "Botella Baileys", "precio": 26.00 },
+        { "id": "licor-de-hierbas", "nombre_eu": "Belar-likorea", "nombre_es": "Licor de hierbas", "precio": 2.20 },
+        { "id": "botella-licor-de-hierbas", "nombre_eu": "Belar-likore botila", "nombre_es": "Botella licor de hierbas", "precio": 18.00 },
+        { "id": "orujo-blanco", "nombre_eu": "Orujo zuria", "nombre_es": "Orujo blanco", "precio": 2.20 },
+        { "id": "botella-orujo-blanco", "nombre_eu": "Orujo zuri botila", "nombre_es": "Botella orujo blanco", "precio": 18.00 },
+        { "id": "beefeater", "nombre_eu": "Beefeater", "nombre_es": "Beefeater", "precio": 3.50 },
+        { "id": "botella-beefeater", "nombre_eu": "Beefeater botila", "nombre_es": "Botella Beefeater", "precio": 26.00 },
+        { "id": "tanqueray", "nombre_eu": "Tanqueray", "nombre_es": "Tanqueray", "precio": 3.50 },
+        { "id": "botella-tanqueray", "nombre_eu": "Tanqueray botila", "nombre_es": "Botella Tanqueray", "precio": 26.00 },
+        { "id": "cacique", "nombre_eu": "Cacique", "nombre_es": "Cacique", "precio": 3.50 },
+        { "id": "botella-cacique", "nombre_eu": "Cacique botila", "nombre_es": "Botella Cacique", "precio": 26.00 },
+        { "id": "brugal", "nombre_eu": "Brugal", "nombre_es": "Brugal", "precio": 3.50 },
+        { "id": "botella-brugal", "nombre_eu": "Brugal botila", "nombre_es": "Botella Brugal", "precio": 26.00 },
+        { "id": "malibu", "nombre_eu": "Malibu", "nombre_es": "Malibu", "precio": 3.50 },
+        { "id": "botella-malibu", "nombre_eu": "Malibu botila", "nombre_es": "Botella Malibu", "precio": 26.00 },
+        { "id": "jb", "nombre_eu": "JB", "nombre_es": "JB", "precio": 3.50 },
+        { "id": "botella-jb", "nombre_eu": "JB botila", "nombre_es": "Botella JB", "precio": 26.00 },
+        { "id": "ballantines", "nombre_eu": "Ballantine's", "nombre_es": "Ballantines", "precio": 3.50 },
+        { "id": "botella-ballantines", "nombre_eu": "Ballantine's botila", "nombre_es": "Botella Ballantines", "precio": 26.00 },
+        { "id": "wisky-peche", "nombre_eu": "Whisky Peche", "nombre_es": "Wisky Peche", "precio": 2.20 },
+        { "id": "botella-peche", "nombre_eu": "Peche botila", "nombre_es": "Botella Peche", "precio": 18.00 },
+        { "id": "absolut", "nombre_eu": "Absolut", "nombre_es": "Absolut", "precio": 3.50 },
+        { "id": "botella-absolut", "nombre_eu": "Absolut botila", "nombre_es": "Botella Absolut", "precio": 26.00 }
+      ]
+    },
+    {
+      "id": "cafes-infusiones",
+      "titulo_eu": "Kafeak eta infusioak",
+      "titulo_es": "Cafés e infusiones",
+      "productos": [
+        { "id": "cafe", "nombre_eu": "Kafea", "nombre_es": "Café", "precio": 1.00 },
+        { "id": "descafeinado-cafetera", "nombre_eu": "Deskafeinatua (kafetegia)", "nombre_es": "Descafeinado cafetera", "precio": 1.00 },
+        { "id": "descafeinado-sobre", "nombre_eu": "Deskafeinatua (sobrea)", "nombre_es": "Descafeinado sobre", "precio": 1.00 },
+        { "id": "carajillo", "nombre_eu": "Karajilloa", "nombre_es": "Carajillo", "precio": 1.30 },
+        { "id": "cafe-con-baileys", "nombre_eu": "Kafea Baileys-ekin", "nombre_es": "Café con Baileys", "precio": 1.30 },
+        { "id": "colacao", "nombre_eu": "ColaCao", "nombre_es": "Colacao", "precio": 0.80 },
+        { "id": "manzanilla", "nombre_eu": "Kamamila", "nombre_es": "Manzanilla", "precio": 1.00 },
+        { "id": "menta-poleo", "nombre_eu": "Menda-poleoa", "nombre_es": "Menta poleo", "precio": 1.00 },
+        { "id": "te", "nombre_eu": "Tea", "nombre_es": "Té", "precio": 1.00 }
+      ]
+    },
+    {
+      "id": "sociedad-cocina",
+      "titulo_eu": "Elkartea eta sukaldea",
+      "titulo_es": "Sociedad y cocina",
+      "productos": [
+        { "id": "aceite-girasol-1-4-litro", "nombre_eu": "Ekilore-olioa 1/4 litro", "nombre_es": "Aceite girasol 1/4 litro", "precio": 1.50 },
+        { "id": "aceite-oliva-1-4-litro", "nombre_eu": "Oliba-olioa 1/4 litro", "nombre_es": "Aceite oliva 1/4 litro", "
