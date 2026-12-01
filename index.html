@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="icon-512.png">
 </head>
 <body>
-<!-- Filtro de acceso para socios -->
+    <!-- Filtro de acceso para socios -->
     <div id="filtro-acceso" style="position:fixed;inset:0;background:#2E2A28;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem;">
         <form id="form-acceso" style="background:#7f1926;padding:2rem;border-radius:8px;max-width:380px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
             <h2 style="margin-bottom:0.5rem;">Bikupe Elkartea</h2>
@@ -47,6 +47,7 @@
             </p>
         </form>
     </div>
+
     <!-- Barra superior -->
     <nav class="navbar">
         <div class="nav-izq">
@@ -111,11 +112,11 @@
                 </a>
             </li>
             <li>
-                    <button type="button" id="btn-cerrar-sesion" style="width:100%;text-align:left;background:rgba(0,0,0,0.2);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:6px;padding:0.75rem 1rem;margin-top:0.75rem;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;">
-                        <span class="lang-eu-only">Saioa itxi</span>
-                        <span class="lang-es-only">Cerrar sesión</span>
-                    </button>
-                </li>
+                <button type="button" id="btn-cerrar-sesion" style="width:100%;text-align:left;background:rgba(0,0,0,0.2);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:6px;padding:0.75rem 1rem;margin-top:0.75rem;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;">
+                    <span class="lang-eu-only">Saioa itxi</span>
+                    <span class="lang-es-only">Cerrar sesión</span>
+                </button>
+            </li>
         </ul>
     </aside>
 
@@ -231,6 +232,7 @@
             </p>
         </article>
     </section>
+
     <!-- VISTA 6: COMANDA / NOTA DE CONSUMOS -->
     <section id="comanda" class="container vista-seccion">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
@@ -308,13 +310,13 @@
     </footer>
 
     <script>
-// ==========================================
+        // ==========================================
         // FILTRO DE ACCESO Y CIERRE DE SESIÓN
         // ==========================================
         const CLAVE_SOCIOS = 'bikupe2026';
         const DURACION_SESION_MS = 60 * 60 * 1000; // 1 hora
 
-        // Lista genérica de 100 socios activos (sustituir por los definitivos)
+        // Lista genérica de socios activos (sustituir por los definitivos)
         const SOCIOS_ACTIVOS = new Set([
             //1, 2, 4, 5, 7, 8, 10, 11, 13, 14,
             //16, 18, 19, 21, 22, 24, 25, 27, 29, 30,
@@ -326,7 +328,7 @@
             //117, 119, 121, 122, 124, 126, 128, 130, 132, 134,
             //136, 138, 140, 142, 141, 146, 148, 150, 152, 153,
             //156, 158, 160, 163, 166, 169, 172, 175, 178, 180
-            141,153,86
+            141, 153, 86
         ]);
 
         const filtroAcceso = document.getElementById('filtro-acceso');
@@ -381,8 +383,37 @@
             return false;
         }
 
+        // ==========================================
+        // CALCULADORA DE CONSUMOS (consumo.json)
+        // ==========================================
+        const listaConsumosEl = document.getElementById('lista-consumos');
+        const totalComandaEl = document.getElementById('total-comanda');
+        const totalPorPersonaEl = document.getElementById('total-por-persona');
+        const numComensalesInput = document.getElementById('num-comensales');
+        const btnLimpiarComanda = document.getElementById('btn-limpiar-comanda');
+        const btnCopiarComanda = document.getElementById('btn-copiar-comanda');
+        const avisoCopiadoEl = document.getElementById('aviso-copiado');
+        const comandaSocioInfo = document.getElementById('comanda-socio-info');
+
+        let catalogoConsumos = [];
+        let cantidadesComanda = JSON.parse(localStorage.getItem('bikupe_comanda') || '{}');
+
+        function formatearEuros(valor) {
+            return valor.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function actualizarSocioEnComanda() {
+            const socio = sessionStorage.getItem('bikupe_num_socio') || localStorage.getItem('bikupe_socio_recordado');
+            if (comandaSocioInfo) {
+                comandaSocioInfo.textContent = socio
+                    ? `Bazkide zk. / Socio nº ${socio}`
+                    : '';
+            }
+        }
+
         if (tieneAccesoVigente() && filtroAcceso) {
             filtroAcceso.style.display = 'none';
+            actualizarSocioEnComanda();
         }
 
         formAcceso?.addEventListener('submit', (e) => {
@@ -408,38 +439,28 @@
 
                 filtroAcceso.style.display = 'none';
                 errorClave.style.display = 'none';
+                actualizarSocioEnComanda();
             } else {
                 errorClave.style.display = 'block';
                 inputClave.value = '';
                 inputClave.focus();
             }
         });
-        // 2. CALCULADORA DE CONSUMOS (consumos.json)
-        // Pega aquí el bloque JavaScript que lee consumos.json y calcula la nota
-        const listaConsumosEl = document.getElementById('lista-consumos');
-        const totalComandaEl = document.getElementById('total-comanda');
-        const totalPorPersonaEl = document.getElementById('total-por-persona');
-        const numComensalesInput = document.getElementById('num-comensales');
-        const btnLimpiarComanda = document.getElementById('btn-limpiar-comanda');
-        const btnCopiarComanda = document.getElementById('btn-copiar-comanda');
-        const avisoCopiadoEl = document.getElementById('aviso-copiado');
-        const comandaSocioInfo = document.getElementById('comanda-socio-info');
 
-        let catalogoConsumos = [];
-        let cantidadesComanda = JSON.parse(localStorage.getItem('bikupe_comanda') || '{}');
+        function cerrarSesionSocio() {
+            limpiarSesionGuardada();
 
-        function formatearEuros(valor) {
-            return valor.toFixed(2).replace('.', ',') + ' €';
-        }
+            if (inputSocio) inputSocio.value = '';
+            if (inputClave) inputClave.value = '';
+            if (errorClave) errorClave.style.display = 'none';
+            if (comandaSocioInfo) comandaSocioInfo.textContent = '';
 
-        function actualizarSocioEnComanda() {
-            const socio = sessionStorage.getItem('bikupe_num_socio') || localStorage.getItem('bikupe_socio_recordado');
-            if (comandaSocioInfo) {
-                comandaSocioInfo.textContent = socio
-                    ? `Bazkide zk. / Socio nº ${socio}`
-                    : '';
+            if (filtroAcceso) {
+                filtroAcceso.style.display = 'flex';
             }
         }
+
+        btnCerrarSesion?.addEventListener('click', cerrarSesionSocio);
 
         function recalcularTotalesComanda() {
             let total = 0;
@@ -569,27 +590,8 @@
                 actualizarSocioEnComanda();
                 pintarConsumos();
             })
-            .catch(err => console.error('Error cargando consumos.json:', err));
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js');
-            });
-        }
+            .catch(err => console.error('Error cargando consumo.json:', err));
 
-        // --> AQUÍ VA LO NUEVO (Cerrar sesión) <--
-        function cerrarSesionSocio() {
-            limpiarSesionGuardada();
-
-            if (inputSocio) inputSocio.value = '';
-            if (inputClave) inputClave.value = '';
-            if (errorClave) errorClave.style.display = 'none';
-
-            if (filtroAcceso) {
-                filtroAcceso.style.display = 'flex';
-            }
-        }
-
-        btnCerrarSesion?.addEventListener('click', cerrarSesionSocio);
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js');
@@ -666,7 +668,7 @@
             btnEu.classList.remove('active');
         });
 
-       function formatearTextoNoticia(texto = '') {
+        function formatearTextoNoticia(texto = '') {
             return texto.replace(/\n/g, '<br>');
         }
 
