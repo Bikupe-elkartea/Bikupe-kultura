@@ -46,37 +46,26 @@
   ],
   "actos": [
     {
-      "fecha_eu": "ABE<br>30",
-      "fecha_es": "27<br>DIC",
+      "fecha_eu": "ABE<br>17",
+      "fecha_es": "17<br>DIC",
       "cartel": "",
-      "titulo_eu": "Txikikaraokea",
-      "titulo_es": "KaraokeTxiki",
+      "titulo_eu": "Euskal presoen kolektiboaren eskubideen aldeko ekitaldia.",
+      "titulo_es": "Acte en favor de los derechos del colectivo d epresos y presas vascas.",
       "hora_eu": "18:00etan | Areto Nagusia",
       "hora_es": "18:00h | Salón Principal",
-      "desc_eu": "Txikientzako karaokea gau zaharraz mozorratuta",
-      "desc_es": "Karaoke para los mas txikis disfrazados de noche vieja."
+      "desc_eu": "Herriari erekia",
+      "desc_es": "Abierto al pueblo."
     },
     {
-      "fecha_eu": "OTS<br>04",
-      "fecha_es": "05<br>FEB",
+      "fecha_eu": "ABE<br>30",
+      "fecha_es": "30<br>DIC",
       "cartel": "",
-      "titulo_eu": "Ihauteriak",
-      "titulo_es": "Carnavales",
-      "hora_eu": "20:00etan | DJ fulanit ekin gaupasa",
-      "hora_es": "20:00h | Gaupasa con DJ fulanit",
-      "desc_eu": "Animatu eta agur esan neguari!.",
-      "desc_es": "Animate y di adios al invierno!."
-    },
-    {
-      "fecha_eu": "OTS<br>19",
-      "fecha_es": "19<br>FEB",
-      "cartel": "",
-      "titulo_eu": "Batzar orokorra",
-      "titulo_es": "Asamblea general",
-      "hora_eu": "🕒 19:00ean | Areto nagusia",
-      "hora_es": "🕒 19:00h | Salón principal",
-      "desc_eu": "2027ko bazkideen batzar orokorra.",
-      "desc_es": "Asanblea general de los socios de 2027."
+      "titulo_eu": "Mini-Disko eta mozorro festa.",
+      "titulo_es": "Mini-Disco y fiesta de disfraces",
+      "hora_eu": "17:00etan | Bikupe",
+      "hora_es": "17:00h | Bikupe",
+      "desc_eu": "Familia eta txikientzako.",
+      "desc_es": "Para lxs mas txikis y familias."
     }
   ],
   "libros": [
