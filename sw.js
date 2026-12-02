@@ -1,9 +1,4 @@
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/javascript.js to edit this template
- */
-
-const CACHE_NAME = 'bikupe-v5';
+const CACHE_NAME = 'bikupe-v6';
 const ARCHIVOS_BASE = [
   './',
   './index.html',
@@ -17,32 +12,30 @@ const ARCHIVOS_BASE = [
   './KumbhSans-VariableFont_YOPQ,wght.ttf'
 ];
 
-// Instalación: guarda los archivos principales, datos y fuente en caché
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ARCHIVOS_BASE);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ARCHIVOS_BASE))
   );
   self.skipWaiting();
 });
 
-// Activación: elimina cachés de versiones anteriores y toma el control
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
+    caches.keys().then((cacheNames) =>
+      Promise.all(
         cacheNames
           .filter((name) => name !== CACHE_NAME)
           .map((name) => caches.delete(name))
-      );
-    }).then(() => self.clients.claim())
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
-// Peticiones: intenta responder desde la red, actualiza caché y, si falla, tira de caché
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)
