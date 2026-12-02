@@ -19,30 +19,51 @@
                 Bazkide zenbakia eta pasahitza / Nº de socio y contraseña
             </p>
 
-            <div style="text-align:left;margin-bottom:0.9rem;">
-                <label for="input-socio" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
-                    Bazkide zk. / Nº de socio
+            <div id="campos-login">
+                <div style="text-align:left;margin-bottom:0.9rem;">
+                    <label for="input-socio" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                        Bazkide zk. / Nº de socio
+                    </label>
+                    <input type="number" id="input-socio" name="username" autocomplete="username" min="1" required placeholder="Adib. / Ej. 45" style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+                </div>
+
+                <div style="text-align:left;margin-bottom:0.9rem;">
+                    <label for="input-clave" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                        Pasahitza / Contraseña
+                    </label>
+                    <input type="password" id="input-clave" name="password" autocomplete="current-password" required style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+                </div>
+
+                <label for="check-recordar" style="display:flex;align-items:center;gap:0.5rem;font-size:0.88rem;margin-bottom:1.15rem;cursor:pointer;text-align:left;">
+                    <input type="checkbox" id="check-recordar" checked>
+                    <span>Gailu honetan gogoratu / Recordar en este dispositivo</span>
                 </label>
-                <input type="number" id="input-socio" name="username" autocomplete="username" min="1" required placeholder="Adib. / Ej. 45" style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+
+                <button type="submit" id="btn-submit-login" style="width:100%;padding:0.75rem;background:#faf7f2;color:#7f1926;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">
+                    Sartu / Entrar
+                </button>
             </div>
 
-            <div style="text-align:left;margin-bottom:0.9rem;">
-                <label for="input-clave" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
-                    Pasahitza / Contraseña
-                </label>
-                <input type="password" id="input-clave" name="password" autocomplete="current-password" required style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+            <!-- Aviso cuando se genera una contraseña personal nueva en el primer inicio -->
+            <div id="aviso-nueva-clave" style="display:none;background:#faf7f2;color:#2b2625;padding:1.1rem;border-radius:6px;margin-top:0.5rem;text-align:left;">
+                <p style="margin:0 0 0.5rem;font-weight:bold;color:#7f1926;font-size:0.98rem;">
+                    Zure pasahitz pertsonala sortu da / Tu contraseña personal se ha generado
+                </p>
+                <p style="margin:0 0 0.75rem;font-size:0.86rem;line-height:1.4;">
+                    Gorde ezazu hemendik aurrera sartzeko (ez da berriro erakutsiko). / Guárdala para entrar a partir de ahora (no se volverá a mostrar):
+                </p>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#efe7dc;padding:0.6rem 0.75rem;border-radius:4px;margin-bottom:0.85rem;">
+                    <code id="texto-nueva-clave" style="font-size:1.15rem;font-weight:bold;letter-spacing:0.08em;color:#7f1926;"></code>
+                    <button type="button" id="btn-copiar-clave" style="padding:0.35rem 0.65rem;background:#7f1926;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:0.82rem;font-weight:600;">
+                        Kopiatu / Copiar
+                    </button>
+                </div>
+                <button type="button" id="btn-continuar-nueva-clave" style="width:100%;padding:0.7rem;background:#7f1926;color:#fff;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:0.98rem;">
+                    Gorde dut eta sartu / La he guardado y entrar
+                </button>
             </div>
 
-            <label for="check-recordar" style="display:flex;align-items:center;gap:0.5rem;font-size:0.88rem;margin-bottom:1.15rem;cursor:pointer;text-align:left;">
-                <input type="checkbox" id="check-recordar" checked>
-                <span>Gailu honetan gogoratu / Recordar en este dispositivo</span>
-            </label>
-
-            <button type="submit" style="width:100%;padding:0.75rem;background:#faf7f2;color:#7f1926;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">
-                Sartu / Entrar
-            </button>
-
-            <p id="error-clave" style="display:none;margin-top:0.85rem;color:#ffd6dc;font-size:0.88rem;">
+            <p id="error-clave" style="display:none;margin-top:0.85rem;color:#ffd6dc;font-size:0.88rem;line-height:1.35;">
                 Datu okerrak / Número de socio o contraseña incorrectos
             </p>
         </form>
@@ -344,31 +365,23 @@
 
     <script>
         // ==========================================
-        // FILTRO DE ACCESO Y CIERRE DE SESIÓN
+        // FILTRO DE ACCESO, CLAVE ALEATORIA Y STATS
         // ==========================================
-        const CLAVE_SOCIOS = 'bikupe2026';
+        const URL_API_BIKUPE = 'https://script.google.com/macros/s/AKfycbzV1e55AtHjZpZRDJ8C8KIhLlMr88CFPvETxh5kUT90yPK5cj62JA374MUAPO4gdBj5xg/exec';
         const DURACION_SESION_MS = 60 * 60 * 1000; // 1 hora
-
-        const SOCIOS_ACTIVOS = new Set([
-            //2, 4, 5, 7, 8, 10, 11, 12, 14, 17,
-            //19, 22, 23, 24, 26, 27, 30, 31, 37, 38,
-            //40, 42, 47, 50, 51, 54, 59, 65, 70, 79,
-            // 81, 85, 86, 88, 93, 94, 97, 100, 103,
-            //105, 108, 109, 110, 112, 113, 115, 116, 117, 121,
-            //124, 125, 126, 130, 131, 134, 139, 141, 144, 145,
-            //146, 147, 149, 150, 151, 152, 153, 154, 156, 158,
-            //159, 160, 161, 163, 164, 165, 166, 168, 169, 170,
-            //171, 172, 173, 174, 175, 176, 177, 178, 179, 180,
-            //181, 182, 183, 184, 185, 186, 187
-            141, 27, 50, 7, 144, 149, 150, 108, 148
-        ]);
 
         const filtroAcceso = document.getElementById('filtro-acceso');
         const formAcceso = document.getElementById('form-acceso');
+        const camposLogin = document.getElementById('campos-login');
         const inputSocio = document.getElementById('input-socio');
         const inputClave = document.getElementById('input-clave');
         const checkRecordar = document.getElementById('check-recordar');
+        const btnSubmitLogin = document.getElementById('btn-submit-login');
         const errorClave = document.getElementById('error-clave');
+        const avisoNuevaClave = document.getElementById('aviso-nueva-clave');
+        const textoNuevaClave = document.getElementById('texto-nueva-clave');
+        const btnCopiarClave = document.getElementById('btn-copiar-clave');
+        const btnContinuarNuevaClave = document.getElementById('btn-continuar-nueva-clave');
         const btnCerrarSesion = document.getElementById('btn-cerrar-sesion');
 
         function limpiarSesionGuardada() {
@@ -380,6 +393,60 @@
             localStorage.removeItem('bikupe_expira_en');
         }
 
+        function registrarUsoDiario() {
+            if (!URL_API_BIKUPE || URL_API_BIKUPE.startsWith('PEGA_AQUI')) return;
+            if (sessionStorage.getItem('bikupe_uso_contado_sesion') === '1') return;
+
+            sessionStorage.setItem('bikupe_uso_contado_sesion', '1');
+            fetch(`${URL_API_BIKUPE}?accion=uso&t=${Date.now()}`, {
+                method: 'GET',
+                mode: 'no-cors',
+                cache: 'no-store'
+            }).catch(() => {});
+        }
+
+        async function consultarBackendLogin(numSocio, clave) {
+            if (!URL_API_BIKUPE || URL_API_BIKUPE.startsWith('PEGA_AQUI')) {
+                return { ok: false, motivo: 'falta_url_api' };
+            }
+
+            const url = `${URL_API_BIKUPE}?accion=login&num_socio=${encodeURIComponent(String(numSocio))}&clave=${encodeURIComponent(clave)}&t=${Date.now()}`;
+            const resp = await fetch(url, {
+                method: 'GET',
+                cache: 'no-store'
+            });
+            return await resp.json();
+        }
+
+        function guardarSesionActiva(numSocio, claveUsada, recordar) {
+            const expiraEn = Date.now() + DURACION_SESION_MS;
+            limpiarSesionGuardada();
+            sessionStorage.setItem('bikupe_acceso_ok', '1');
+            sessionStorage.setItem('bikupe_num_socio', String(numSocio));
+            sessionStorage.setItem('bikupe_expira_en', String(expiraEn));
+            sessionStorage.setItem('bikupe_uso_contado_sesion', '1');
+
+            if (recordar) {
+                localStorage.setItem('bikupe_socio_recordado', String(numSocio));
+                localStorage.setItem('bikupe_clave_recordada', claveUsada);
+                localStorage.setItem('bikupe_expira_en', String(expiraEn));
+            }
+        }
+
+        function mostrarMensajeError(motivo) {
+            if (!errorClave) return;
+            const mensajes = {
+                falta_url_api: 'Falta configurar la URL de Google Apps Script en el código.',
+                socio_no_encontrado: 'Bazkide zenbakia ez da existitzen / Número de socio no encontrado',
+                socio_inactivo: 'Bazkide hau ez dago aktibo / Este socio no está activo',
+                requiere_clave_inicial: 'Lehenengo aldian "bikupe2026" erabili behar duzu / En el primer acceso usa "bikupe2026"',
+                clave_incorrecta: 'Pasahitz okerra / Contraseña incorrecta',
+                error_red: 'Konexio errorea / Error de conexión al comprobar los datos'
+            };
+            errorClave.textContent = mensajes[motivo] || 'Datu okerrak / Número de socio o contraseña incorrectos';
+            errorClave.style.display = 'block';
+        }
+
         function tieneAccesoVigente() {
             const ahora = Date.now();
 
@@ -388,7 +455,7 @@
             if (
                 sessionStorage.getItem('bikupe_acceso_ok') === '1' &&
                 Number.isInteger(socioSession) &&
-                SOCIOS_ACTIVOS.has(socioSession) &&
+                socioSession > 0 &&
                 Number.isFinite(expiraSession) &&
                 ahora < expiraSession
             ) {
@@ -400,8 +467,8 @@
             const claveLocal = localStorage.getItem('bikupe_clave_recordada');
             if (
                 Number.isInteger(socioLocal) &&
-                SOCIOS_ACTIVOS.has(socioLocal) &&
-                claveLocal === CLAVE_SOCIOS &&
+                socioLocal > 0 &&
+                claveLocal &&
                 Number.isFinite(expiraLocal) &&
                 ahora < expiraLocal
             ) {
@@ -446,37 +513,72 @@
         if (tieneAccesoVigente() && filtroAcceso) {
             filtroAcceso.style.display = 'none';
             actualizarSocioEnComanda();
+            registrarUsoDiario();
         }
 
-        formAcceso?.addEventListener('submit', (e) => {
+        formAcceso?.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const numSocio = Number(inputSocio.value.trim());
-            const esSocioValido = Number.isInteger(numSocio) && SOCIOS_ACTIVOS.has(numSocio);
-            const esClaveValida = inputClave.value === CLAVE_SOCIOS;
+            const claveIntroducida = inputClave.value.trim();
 
-            if (esSocioValido && esClaveValida) {
-                const expiraEn = Date.now() + DURACION_SESION_MS;
-
-                limpiarSesionGuardada();
-                sessionStorage.setItem('bikupe_acceso_ok', '1');
-                sessionStorage.setItem('bikupe_num_socio', String(numSocio));
-                sessionStorage.setItem('bikupe_expira_en', String(expiraEn));
-
-                if (checkRecordar?.checked) {
-                    localStorage.setItem('bikupe_socio_recordado', String(numSocio));
-                    localStorage.setItem('bikupe_clave_recordada', inputClave.value);
-                    localStorage.setItem('bikupe_expira_en', String(expiraEn));
-                }
-
-                filtroAcceso.style.display = 'none';
-                errorClave.style.display = 'none';
-                actualizarSocioEnComanda();
-            } else {
-                errorClave.style.display = 'block';
-                inputClave.value = '';
-                inputClave.focus();
+            if (!Number.isInteger(numSocio) || numSocio <= 0 || !claveIntroducida) {
+                mostrarMensajeError('clave_incorrecta');
+                return;
             }
+
+            if (errorClave) errorClave.style.display = 'none';
+            if (btnSubmitLogin) {
+                btnSubmitLogin.disabled = true;
+                btnSubmitLogin.textContent = '...';
+            }
+
+            try {
+                const res = await consultarBackendLogin(numSocio, claveIntroducida);
+
+                if (res && res.ok) {
+                    const claveParaGuardar = res.esNueva && res.nuevaClave ? res.nuevaClave : claveIntroducida;
+                    guardarSesionActiva(numSocio, claveParaGuardar, Boolean(checkRecordar?.checked));
+                    actualizarSocioEnComanda();
+
+                    if (res.esNueva && res.nuevaClave && avisoNuevaClave && textoNuevaClave && camposLogin) {
+                        textoNuevaClave.textContent = res.nuevaClave;
+                        camposLogin.style.display = 'none';
+                        avisoNuevaClave.style.display = 'block';
+                    } else {
+                        if (filtroAcceso) filtroAcceso.style.display = 'none';
+                    }
+                } else {
+                    mostrarMensajeError(res?.motivo || 'clave_incorrecta');
+                    inputClave.value = '';
+                    inputClave.focus();
+                }
+            } catch (_) {
+                mostrarMensajeError('error_red');
+            } finally {
+                if (btnSubmitLogin) {
+                    btnSubmitLogin.disabled = false;
+                    btnSubmitLogin.textContent = 'Sartu / Entrar';
+                }
+            }
+        });
+
+        btnCopiarClave?.addEventListener('click', async () => {
+            const claveTexto = textoNuevaClave?.textContent?.trim();
+            if (!claveTexto) return;
+            try {
+                await navigator.clipboard.writeText(claveTexto);
+                btnCopiarClave.textContent = '✓';
+                setTimeout(() => { btnCopiarClave.textContent = 'Kopiatu / Copiar'; }, 2000);
+            } catch (_) {
+                alert(claveTexto);
+            }
+        });
+
+        btnContinuarNuevaClave?.addEventListener('click', () => {
+            if (avisoNuevaClave) avisoNuevaClave.style.display = 'none';
+            if (camposLogin) camposLogin.style.display = 'block';
+            if (filtroAcceso) filtroAcceso.style.display = 'none';
         });
 
         function cerrarSesionSocio() {
@@ -485,6 +587,8 @@
             if (inputSocio) inputSocio.value = '';
             if (inputClave) inputClave.value = '';
             if (errorClave) errorClave.style.display = 'none';
+            if (avisoNuevaClave) avisoNuevaClave.style.display = 'none';
+            if (camposLogin) camposLogin.style.display = 'block';
             if (comandaSocioInfo) comandaSocioInfo.textContent = '';
 
             if (filtroAcceso) {
