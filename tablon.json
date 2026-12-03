@@ -9,6 +9,11 @@
       "src": "carteles/cartel3.JPG",
       "pie_eu": "Manifesazio nazionala",
       "pie_es": "Manifestacion nacional"
+    },
+    {
+      "src": "presupuesto/foto1.JPG",
+      "pie_eu": "Aurrekontu partehartzailea",
+      "pie_es": "Presupuesto participativo"
     } 
   ]
 }
