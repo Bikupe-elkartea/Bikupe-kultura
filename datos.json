@@ -44,7 +44,7 @@
   "fotos": [
     {
       "id": "foto-1",
-      "url": "presupuesto/foto1.JPG",
+      "url": "/presupuesto/foto1.JPG",
       "alt_eu": "Ene Kantak taldea kalejiran",
       "alt_es": "Grupo Ene Kantak en la kalejira",
       "pie_eu": "Ene Kantak taldearen emanaldia.",
@@ -52,7 +52,7 @@
     },
     {
       "id": "foto-2",
-      "url": "presupuesto/foto2.JPG",
+      "url": "/presupuesto/foto2.JPG",
       "alt_eu": "Antsoaingo konpartsako erraldoiak",
       "alt_es": "Gigantes de la comparsa de Ansoáin",
       "pie_eu": "Antsoaingo erraldoien konpartsa.",
@@ -60,7 +60,7 @@
     },
     {
       "id": "foto-3",
-      "url": "presupuesto/foto3.JPG",
+      "url": "/presupuesto/foto3.JPG",
       "alt_eu": "Txantreako konpartsako erraldoiak",
       "alt_es": "Gigantes de la comparsa de la Txantrea",
       "pie_eu": "Txantreako erraldoien konpartsa.",
@@ -68,7 +68,7 @@
     },
     {
       "id": "foto-4",
-      "url": "presupuesto/foto4.JPG",
+      "url": "/presupuesto/foto4.JPG",
       "alt_eu": "Mendillorriko konpartsako erraldoiak",
       "alt_es": "Gigantes de la comparsa de Mendillorri",
       "pie_eu": "Mendillorriko erraldoien konpartsa.",
@@ -76,7 +76,7 @@
     },
     {
       "id": "foto-5",
-      "url": "presupuesto/foto5.JPG",
+      "url": "/presupuesto/foto5.JPG",
       "alt_eu": "Familien parte-hartzea Euskararen Eguneko kalejiran",
       "alt_es": "Participación familiar en la kalejira del Día del Euskera",
       "pie_eu": "Ikusleak eta familiak kalejiran.",
@@ -84,7 +84,7 @@
     }
   ],
   "video": {
-    "url": "presupuesto/video1.MP4",
+    "url": "/presupuesto/video1.MP4",
     "poster_url": "https://example.org/media/not-3/video-portada.jpg",
     "titulo_eu": "Ene Kantak eta erraldoien kalejiraren bideoa",
     "titulo_es": "Vídeo de Ene Kantak y la kalejira de gigantes",
