@@ -85,7 +85,6 @@
   ],
   "video": {
     "url": "presupuesto/video1.MP4",
-    "poster_url": "https://example.org/media/not-3/video-portada.jpg",
     "titulo_eu": "Ene Kantak eta erraldoien kalejiraren bideoa",
     "titulo_es": "Vídeo de Ene Kantak y la kalejira de gigantes",
     "duracion": "01:00"
