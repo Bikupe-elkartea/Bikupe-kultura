@@ -831,6 +831,51 @@
                 ? `<div class="noticia-acciones">${bloqueEnlace}${bloquePdf}</div>`
                 : '';
 
+            const fotos = Array.isArray(noticia.fotos) ? noticia.fotos : [];
+            const bloqueFotos = fotos.length > 0
+                ? `<div class="noticia-galeria" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.65rem;margin:0.85rem 0;">
+                       ${fotos.map((foto) => `
+                           <figure style="margin:0;">
+                               <img
+                                   src="${foto.url}"
+                                   alt="${foto.alt_eu || foto.alt_es || ''}"
+                                   loading="lazy"
+                                   style="width:100%;height:130px;object-fit:cover;border-radius:6px;display:block;"
+                               >
+                               ${(foto.pie_eu || foto.pie_es) ? `
+                                   <figcaption style="font-size:0.78rem;opacity:0.85;margin-top:0.3rem;">
+                                       <span class="lang-eu-only">${foto.pie_eu || ''}</span>
+                                       <span class="lang-es-only">${foto.pie_es || ''}</span>
+                                   </figcaption>
+                               ` : ''}
+                           </figure>
+                       `).join('')}
+                   </div>`
+                : '';
+
+            const bloqueVideo = (noticia.video && noticia.video.url)
+                ? `<div class="noticia-video" style="margin:0.85rem 0;">
+                       ${(noticia.video.titulo_eu || noticia.video.titulo_es) ? `
+                           <p style="font-size:0.88rem;font-weight:600;margin:0 0 0.4rem;">
+                               <span class="lang-eu-only">${noticia.video.titulo_eu || ''}</span>
+                               <span class="lang-es-only">${noticia.video.titulo_es || ''}</span>
+                           </p>
+                       ` : ''}
+                       <video
+                           controls
+                           preload="metadata"
+                           ${noticia.video.poster_url && !noticia.video.poster_url.startsWith('https://example.org') ? `poster="${noticia.video.poster_url}"` : ''}
+                           style="width:100%;max-height:360px;border-radius:6px;background:#000;display:block;"
+                       >
+                           <source src="${noticia.video.url}" type="video/mp4">
+                           <span class="lang-eu-only">Zure nabigatzaileak ez du bideoa erreproduzitzea onartzen.</span>
+                           <span class="lang-es-only">Tu navegador no soporta la reproducción de vídeo.</span>
+                       </video>
+                   </div>`
+                : '';
+
+            const mediaNoticia = esPortada ? '' : `${bloqueFotos}${bloqueVideo}`;
+
             const textoDescriptivo = esPortada
                 ? `<p class="texto-eu lang-eu-only">${formatearTextoNoticia(noticia.resumen_eu)}</p>
                    <p class="texto-es lang-es-only">${formatearTextoNoticia(noticia.resumen_es)}</p>
@@ -839,6 +884,7 @@
                    <p class="texto-es lang-es-only">${formatearTextoNoticia(noticia.resumen_es)}</p>
                    <p class="cuerpo-noticia lang-eu-only">${formatearTextoNoticia(noticia.cuerpo_eu || '')}</p>
                    <p class="cuerpo-noticia lang-es-only">${formatearTextoNoticia(noticia.cuerpo_es || '')}</p>
+                   ${mediaNoticia}
                    ${accionesNoticia}`;
 
             return `
