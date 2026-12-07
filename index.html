@@ -106,33 +106,31 @@
         </div>
     </div>
 
-    <!-- Ventana emergente temporal: Presupuestos Participativos (1 semana) -->
+   <!-- Ventana emergente temporal: Presupuestos Participativos (EU + ES visibles) -->
     <div id="modal-presupuestos" style="display:none;position:fixed;inset:0;background:rgba(46,42,40,0.75);align-items:center;justify-content:center;z-index:9998;padding:1rem;">
-        <div style="background:#faf7f2;color:#2b2625;padding:1.75rem;border-radius:8px;max-width:400px;width:100%;text-align:center;border-top:5px solid #7f1926;box-shadow:0 10px 30px rgba(0,0,0,0.35);position:relative;">
+        <div style="background:#faf7f2;color:#2b2625;padding:1.65rem;border-radius:8px;max-width:420px;width:100%;text-align:center;border-top:5px solid #7f1926;box-shadow:0 10px 30px rgba(0,0,0,0.35);position:relative;">
             <button type="button" id="btn-cerrar-modal-pp" aria-label="Itxi / Cerrar" style="position:absolute;top:0.65rem;right:0.75rem;background:transparent;border:none;font-size:1.25rem;color:#2b2625;cursor:pointer;line-height:1;">
                 ✕
             </button>
 
-            <h3 style="margin:0 0 0.75rem;color:#7f1926;font-size:1.2rem;">
-                <span class="lang-eu-only">Aurrekontu Partehartzaileak</span>
-                <span class="lang-es-only">Presupuestos Participativos</span>
+            <h3 style="margin:0 0 0.85rem;color:#7f1926;font-size:1.15rem;line-height:1.3;">
+                Aurrekontu Partehartzaileak / Presupuestos Participativos
             </h3>
 
-            <p class="lang-eu-only" style="margin:0 0 1.25rem;font-size:0.95rem;line-height:1.45;">
-                Zabalik dago <strong>Aurrekontu Partehartzaileetan</strong> bozkatzeko epea! Zure botoarekin <em>Ene Kantak eta Erraldoiak Kalejiran</em> proposamena bultza dezakezu.
-            </p>
-            <p class="lang-es-only" style="margin:0 0 1.25rem;font-size:0.95rem;line-height:1.45;">
-                ¡Ya está abierto el plazo para <strong>votar en los Presupuestos Participativos</strong>! Puedes acceder directamente desde aquí para apoyar nuestra propuesta <em>Ene Kantak eta Erraldoiak Kalejiran</em>.
+            <p style="margin:0 0 0.65rem;font-size:0.92rem;line-height:1.42;text-align:left;">
+                <strong>EU:</strong> Zabalik dago <strong>Aurrekontu Partehartzaileetan</strong> bozkatzeko epea! Zure botoarekin <em>Ene Kantak eta Erraldoiak Kalejiran</em> proposamena bultza dezakezu.
             </p>
 
-            <a id="enlace-votar-pp" href="https://www.ansoain.es/eu/noticias/aurrekontu-parte-hartzailearentzat-bozkatu-gogokoen-duzun-proposamena-2/" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:0.75rem;background:#7f1926;color:#fff;font-weight:bold;text-decoration:none;border-radius:4px;font-size:1rem;margin-bottom:0.65rem;">
-                <span class="lang-eu-only">Orain bozkatu →</span>
-                <span class="lang-es-only">Votar ahora →</span>
+            <p style="margin:0 0 1.2rem;font-size:0.92rem;line-height:1.42;text-align:left;border-top:1px dashed #d8d0c5;padding-top:0.65rem;">
+                <strong>ES:</strong> ¡Ya está abierto el plazo para <strong>votar en los Presupuestos Participativos</strong>! Puedes acceder directamente desde aquí para apoyar nuestra propuesta <em>Ene Kantak eta Erraldoiak Kalejiran</em>.
+            </p>
+
+            <a id="enlace-votar-pp" href="https://www.ansoain.es/eu/noticias/aurrekontu-parte-hartzailearentzat-bozkatu-gogokoen-duzun-proposamena-2/" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:0.75rem;background:#7f1926;color:#fff;font-weight:bold;text-decoration:none;border-radius:4px;font-size:0.98rem;margin-bottom:0.65rem;">
+                Orain bozkatu / Votar ahora →
             </a>
 
             <button type="button" id="btn-mas-tarde-pp" style="width:100%;padding:0.55rem;background:transparent;color:#7f1926;border:1px solid #7f1926;border-radius:4px;cursor:pointer;font-size:0.9rem;font-weight:600;">
-                <span class="lang-eu-only">Itxi / Geroago</span>
-                <span class="lang-es-only">Cerrar / Más tarde</span>
+                Itxi / Cerrar
             </button>
         </div>
     </div>
