@@ -13,60 +13,97 @@
 <body>
     <!-- Filtro de acceso para socios -->
     <div id="filtro-acceso" style="position:fixed;inset:0;background:#2E2A28;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem;">
-        <form id="form-acceso" style="background:#7f1926;padding:2rem;border-radius:8px;max-width:380px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+        <div style="background:#7f1926;padding:2rem;border-radius:8px;max-width:380px;width:100%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
             <h2 style="margin-bottom:0.5rem;">Bikupe Elkartea</h2>
-            <p style="margin-bottom:1.25rem;font-size:0.95rem;opacity:0.92;">
+            <p id="subtitulo-acceso" style="margin-bottom:1.25rem;font-size:0.95rem;opacity:0.92;">
                 Bazkide zenbakia eta pasahitza / Nº de socio y contraseña
             </p>
 
-            <div id="campos-login">
-                <div style="text-align:left;margin-bottom:0.9rem;">
-                    <label for="input-socio" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
-                        Bazkide zk. / Nº de socio
+            <form id="form-acceso">
+                <div id="campos-login">
+                    <div style="text-align:left;margin-bottom:0.9rem;">
+                        <label for="input-socio" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                            Bazkide zk. / Nº de socio
+                        </label>
+                        <input type="number" id="input-socio" name="username" autocomplete="username" min="1" required placeholder="Adib. / Ej. 45" style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+                    </div>
+
+                    <div style="text-align:left;margin-bottom:0.9rem;">
+                        <label for="input-clave" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                            Pasahitza / Contraseña
+                        </label>
+                        <input type="password" id="input-clave" name="password" autocomplete="current-password" required style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+                    </div>
+
+                    <label for="check-recordar" style="display:flex;align-items:center;gap:0.5rem;font-size:0.88rem;margin-bottom:1.15rem;cursor:pointer;text-align:left;">
+                        <input type="checkbox" id="check-recordar" checked>
+                        <span>Gailu honetan gogoratu / Recordar en este dispositivo</span>
                     </label>
-                    <input type="number" id="input-socio" name="username" autocomplete="username" min="1" required placeholder="Adib. / Ej. 45" style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
-                </div>
 
-                <div style="text-align:left;margin-bottom:0.9rem;">
-                    <label for="input-clave" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
-                        Pasahitza / Contraseña
-                    </label>
-                    <input type="password" id="input-clave" name="password" autocomplete="current-password" required style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
-                </div>
+                    <button type="submit" id="btn-submit-login" style="width:100%;padding:0.75rem;background:#faf7f2;color:#7f1926;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">
+                        Sartu / Entrar
+                    </button>
 
-                <label for="check-recordar" style="display:flex;align-items:center;gap:0.5rem;font-size:0.88rem;margin-bottom:1.15rem;cursor:pointer;text-align:left;">
-                    <input type="checkbox" id="check-recordar" checked>
-                    <span>Gailu honetan gogoratu / Recordar en este dispositivo</span>
-                </label>
-
-                <button type="submit" id="btn-submit-login" style="width:100%;padding:0.75rem;background:#faf7f2;color:#7f1926;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:1rem;">
-                    Sartu / Entrar
-                </button>
-            </div>
-
-            <!-- Aviso cuando se genera una contraseña personal nueva en el primer inicio -->
-            <div id="aviso-nueva-clave" style="display:none;background:#faf7f2;color:#2b2625;padding:1.1rem;border-radius:6px;margin-top:0.5rem;text-align:left;">
-                <p style="margin:0 0 0.5rem;font-weight:bold;color:#7f1926;font-size:0.98rem;">
-                    Zure pasahitz pertsonala sortu da / Tu contraseña personal se ha generado
-                </p>
-                <p style="margin:0 0 0.75rem;font-size:0.86rem;line-height:1.4;">
-                    Gorde ezazu hemendik aurrera sartzeko (ez da berriro erakutsiko). / Guárdala para entrar a partir de ahora (no se volverá a mostrar):
-                </p>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#efe7dc;padding:0.6rem 0.75rem;border-radius:4px;margin-bottom:0.85rem;">
-                    <code id="texto-nueva-clave" style="font-size:1.15rem;font-weight:bold;letter-spacing:0.08em;color:#7f1926;"></code>
-                    <button type="button" id="btn-copiar-clave" style="padding:0.35rem 0.65rem;background:#7f1926;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:0.82rem;font-weight:600;">
-                        Kopiatu / Copiar
+                    <button type="button" id="btn-abrir-recuperar" style="width:100%;margin-top:0.7rem;padding:0.45rem;background:transparent;color:#ffe6ea;border:none;cursor:pointer;font-size:0.86rem;text-decoration:underline;">
+                        Pasahitza ahaztu zait / He olvidado mi contraseña
                     </button>
                 </div>
-                <button type="button" id="btn-continuar-nueva-clave" style="width:100%;padding:0.7rem;background:#7f1926;color:#fff;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:0.98rem;">
-                    Gorde dut eta sartu / La he guardado y entrar
-                </button>
-            </div>
 
-            <p id="error-clave" style="display:none;margin-top:0.85rem;color:#ffd6dc;font-size:0.88rem;line-height:1.35;">
-                Datu okerrak / Número de socio o contraseña incorrectos
-            </p>
-        </form>
+                <!-- Aviso cuando se genera una contraseña personal nueva en el primer inicio -->
+                <div id="aviso-nueva-clave" style="display:none;background:#faf7f2;color:#2b2625;padding:1.1rem;border-radius:6px;margin-top:0.5rem;text-align:left;">
+                    <p style="margin:0 0 0.5rem;font-weight:bold;color:#7f1926;font-size:0.98rem;">
+                        Zure pasahitz pertsonala sortu da / Tu contraseña personal se ha generado
+                    </p>
+                    <p style="margin:0 0 0.75rem;font-size:0.86rem;line-height:1.4;">
+                        Gorde ezazu hemendik aurrera sartzeko (ez da berriro erakutsiko). / Guárdala para entrar a partir de ahora (no se volverá a mostrar):
+                    </p>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#efe7dc;padding:0.6rem 0.75rem;border-radius:4px;margin-bottom:0.85rem;">
+                        <code id="texto-nueva-clave" style="font-size:1.15rem;font-weight:bold;letter-spacing:0.08em;color:#7f1926;"></code>
+                        <button type="button" id="btn-copiar-clave" style="padding:0.35rem 0.65rem;background:#7f1926;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:0.82rem;font-weight:600;">
+                            Kopiatu / Copiar
+                        </button>
+                    </div>
+                    <button type="button" id="btn-continuar-nueva-clave" style="width:100%;padding:0.7rem;background:#7f1926;color:#fff;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:0.98rem;">
+                        Gorde dut eta sartu / La he guardado y entrar
+                    </button>
+                </div>
+
+                <p id="error-clave" style="display:none;margin-top:0.85rem;color:#ffd6dc;font-size:0.88rem;line-height:1.35;">
+                    Datu okerrak / Número de socio o contraseña incorrectos
+                </p>
+            </form>
+
+            <!-- Cajón de recuperación de contraseña por correo -->
+            <div id="panel-recuperar-clave" style="display:none;text-align:left;">
+                <p style="margin:0 0 1rem;font-size:0.88rem;line-height:1.4;opacity:0.95;">
+                    Lehenengo aldian zure posta gordeko da eta pasahitz berria bidaliko dizugu. Ondorengoetan, gordetako postarekin bat etorri beharko du. / La primera vez se guardará tu correo y te enviaremos una contraseña nueva. En las siguientes deberá coincidir con el correo guardado.
+                </p>
+
+                <div style="margin-bottom:0.85rem;">
+                    <label for="rec-socio" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                        Bazkide zk. / Nº de socio
+                    </label>
+                    <input type="number" id="rec-socio" min="1" placeholder="Adib. / Ej. 45" style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+                </div>
+
+                <div style="margin-bottom:1rem;">
+                    <label for="rec-email" style="display:block;font-size:0.88rem;margin-bottom:0.3rem;">
+                        Posta elektronikoa / Correo electrónico
+                    </label>
+                    <input type="email" id="rec-email" placeholder="bazkidea@adibidea.eus" style="width:100%;padding:0.65rem;border:none;border-radius:4px;color:#2b2625;font-size:1rem;">
+                </div>
+
+                <button type="button" id="btn-enviar-recuperacion" style="width:100%;padding:0.75rem;background:#faf7f2;color:#7f1926;font-weight:bold;border:none;border-radius:4px;cursor:pointer;font-size:0.98rem;">
+                    Pasahitz berria bidali / Enviar nueva contraseña
+                </button>
+
+                <button type="button" id="btn-volver-login" style="width:100%;margin-top:0.65rem;padding:0.55rem;background:rgba(0,0,0,0.22);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:4px;cursor:pointer;font-size:0.9rem;">
+                    ← Sarbidera itzuli / Volver al acceso
+                </button>
+
+                <p id="estado-recuperacion" style="display:none;margin-top:0.85rem;padding:0.65rem 0.75rem;border-radius:4px;font-size:0.88rem;line-height:1.4;text-align:center;"></p>
+            </div>
+        </div>
     </div>
 
     <!-- Barra superior -->
@@ -371,6 +408,7 @@
         const DURACION_SESION_MS = 60 * 60 * 1000; // 1 hora
 
         const filtroAcceso = document.getElementById('filtro-acceso');
+        const subtituloAcceso = document.getElementById('subtitulo-acceso');
         const formAcceso = document.getElementById('form-acceso');
         const camposLogin = document.getElementById('campos-login');
         const inputSocio = document.getElementById('input-socio');
@@ -383,6 +421,14 @@
         const btnCopiarClave = document.getElementById('btn-copiar-clave');
         const btnContinuarNuevaClave = document.getElementById('btn-continuar-nueva-clave');
         const btnCerrarSesion = document.getElementById('btn-cerrar-sesion');
+
+        const btnAbrirRecuperar = document.getElementById('btn-abrir-recuperar');
+        const panelRecuperarClave = document.getElementById('panel-recuperar-clave');
+        const recSocio = document.getElementById('rec-socio');
+        const recEmail = document.getElementById('rec-email');
+        const btnEnviarRecuperacion = document.getElementById('btn-enviar-recuperacion');
+        const btnVolverLogin = document.getElementById('btn-volver-login');
+        const estadoRecuperacion = document.getElementById('estado-recuperacion');
 
         function limpiarSesionGuardada() {
             sessionStorage.removeItem('bikupe_acceso_ok');
@@ -418,6 +464,19 @@
             return await resp.json();
         }
 
+        async function consultarBackendRecuperacion(numSocio, email) {
+            if (!URL_API_BIKUPE || URL_API_BIKUPE.startsWith('PEGA_AQUI')) {
+                return { ok: false, motivo: 'falta_url_api' };
+            }
+
+            const url = `${URL_API_BIKUPE}?accion=recuperar_clave&num_socio=${encodeURIComponent(String(numSocio))}&email=${encodeURIComponent(email)}&t=${Date.now()}`;
+            const resp = await fetch(url, {
+                method: 'GET',
+                cache: 'no-store'
+            });
+            return await resp.json();
+        }
+
         function guardarSesionActiva(numSocio, claveUsada, recordar) {
             const expiraEn = Date.now() + DURACION_SESION_MS;
             limpiarSesionGuardada();
@@ -445,6 +504,48 @@
             };
             errorClave.textContent = mensajes[motivo] || 'Datu okerrak / Número de socio o contraseña incorrectos';
             errorClave.style.display = 'block';
+        }
+
+        function mostrarEstadoRecuperacion(texto, esError = false) {
+            if (!estadoRecuperacion) return;
+            estadoRecuperacion.textContent = texto;
+            estadoRecuperacion.style.display = 'block';
+            if (esError) {
+                estadoRecuperacion.style.background = 'rgba(0,0,0,0.25)';
+                estadoRecuperacion.style.color = '#ffd6dc';
+                estadoRecuperacion.style.border = '1px solid rgba(255,214,220,0.45)';
+            } else {
+                estadoRecuperacion.style.background = '#faf7f2';
+                estadoRecuperacion.style.color = '#2b2625';
+                estadoRecuperacion.style.border = 'none';
+            }
+        }
+
+        function abrirPanelRecuperacion() {
+            if (errorClave) errorClave.style.display = 'none';
+            if (avisoNuevaClave) avisoNuevaClave.style.display = 'none';
+            if (estadoRecuperacion) estadoRecuperacion.style.display = 'none';
+            if (formAcceso) formAcceso.style.display = 'none';
+            if (panelRecuperarClave) panelRecuperarClave.style.display = 'block';
+            if (subtituloAcceso) {
+                subtituloAcceso.textContent = 'Pasahitza berreskuratzea / Recuperar contraseña';
+            }
+            if (recSocio && inputSocio?.value && !recSocio.value) {
+                recSocio.value = inputSocio.value;
+            }
+            recSocio?.focus();
+        }
+
+        function volverALogin() {
+            if (panelRecuperarClave) panelRecuperarClave.style.display = 'none';
+            if (formAcceso) formAcceso.style.display = 'block';
+            if (camposLogin) camposLogin.style.display = 'block';
+            if (avisoNuevaClave) avisoNuevaClave.style.display = 'none';
+            if (errorClave) errorClave.style.display = 'none';
+            if (estadoRecuperacion) estadoRecuperacion.style.display = 'none';
+            if (subtituloAcceso) {
+                subtituloAcceso.textContent = 'Bazkide zenbakia eta pasahitza / Nº de socio y contraseña';
+            }
         }
 
         function tieneAccesoVigente() {
@@ -516,6 +617,67 @@
             registrarUsoDiario();
         }
 
+        btnAbrirRecuperar?.addEventListener('click', abrirPanelRecuperacion);
+        btnVolverLogin?.addEventListener('click', volverALogin);
+
+        btnEnviarRecuperacion?.addEventListener('click', async () => {
+            const numSocio = Number((recSocio?.value || '').trim());
+            const email = (recEmail?.value || '').trim();
+
+            if (!Number.isInteger(numSocio) || numSocio <= 0) {
+                mostrarEstadoRecuperacion('Sartu baliozko bazkide zenbakia / Introduce un número de socio válido', true);
+                recSocio?.focus();
+                return;
+            }
+
+            if (!email || !email.includes('@')) {
+                mostrarEstadoRecuperacion('Sartu baliozko posta elektronikoa / Introduce un correo electrónico válido', true);
+                recEmail?.focus();
+                return;
+            }
+
+            if (estadoRecuperacion) estadoRecuperacion.style.display = 'none';
+            btnEnviarRecuperacion.disabled = true;
+            btnEnviarRecuperacion.textContent = '...';
+
+            try {
+                const res = await consultarBackendRecuperacion(numSocio, email);
+
+                if (res && res.ok) {
+                    if (inputSocio) inputSocio.value = String(numSocio);
+                    if (inputClave) inputClave.value = '';
+                    if (res.esPrimerCorreo) {
+                        mostrarEstadoRecuperacion(
+                            'Posta gordeta eta pasahitz berria bidalita. Begiratu zure sarrera-ontzia / Correo guardado y nueva contraseña enviada. Revisa tu bandeja de entrada.',
+                            false
+                        );
+                    } else {
+                        mostrarEstadoRecuperacion(
+                            'Pasahitz berria zure posta erregistratura bidali da / Se ha enviado una nueva contraseña a tu correo registrado.',
+                            false
+                        );
+                    }
+                } else {
+                    const errores = {
+                        socio_no_encontrado: 'Bazkide zenbakia ez da existitzen / Número de socio no encontrado',
+                        socio_inactivo: 'Bazkide hau ez dago aktibo / Este socio no está activo',
+                        email_invalido: 'Posta elektronikoa ez da baliozkoa / El correo electrónico no es válido',
+                        correo_no_coincide: 'Errorea: posta ez dator bat bazkide honetan gordetakoarekin / Error: el correo no coincide con el registrado para este socio',
+                        error_columna_email: 'Falta la columna "email" en la hoja Socios.'
+                    };
+                    mostrarEstadoRecuperacion(
+                        errores[res?.motivo] || 'Ezin izan da pasahitza berreskuratu / No se ha podido recuperar la contraseña',
+                        true
+                    );
+                }
+            } catch (_) {
+                mostrarEstadoRecuperacion('Konexio errorea / Error de conexión al enviar la solicitud', true);
+            } finally {
+                btnEnviarRecuperacion.disabled = false;
+                btnEnviarRecuperacion.textContent = 'Pasahitz berria bidali / Enviar nueva contraseña';
+            }
+        });
+
         formAcceso?.addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -586,9 +748,9 @@
 
             if (inputSocio) inputSocio.value = '';
             if (inputClave) inputClave.value = '';
-            if (errorClave) errorClave.style.display = 'none';
-            if (avisoNuevaClave) avisoNuevaClave.style.display = 'none';
-            if (camposLogin) camposLogin.style.display = 'block';
+            if (recSocio) recSocio.value = '';
+            if (recEmail) recEmail.value = '';
+            volverALogin();
             if (comandaSocioInfo) comandaSocioInfo.textContent = '';
 
             if (filtroAcceso) {
@@ -1116,3 +1278,4 @@
     </script>
 </body>
 </html>
+
