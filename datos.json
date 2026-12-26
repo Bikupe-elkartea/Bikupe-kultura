@@ -9,8 +9,8 @@
       "titulo_es": "Arranca la programación de Navidad",
       "resumen_eu": "Mini-Diskoa eta Presoen eskubideen aldeko ekitaldia iragarri dira elkartean.",
       "resumen_es": "Se anuncian el mini disco infantil, y el acto en favor de los derechos de lxs presxs vascxs.",
-      "cuerpo_eu": "Datozen hilabeteetarako hitzordu nagusiak zehaztu dira: abenduan Mini-Diskoa eta Presoen eskubideen aldeko ekitaldia.",
-      "cuerpo_es": "Ya están fijadas las citas principales de los próximos meses: en diciembre el Mini-Disco infantil y el acto en favor de los derechos de lxs presxs vascxs."
+      "cuerpo_eu": "Datozen hilabeteetarako hitzordu nagusiak zehaztu dira: abenduan Presoen eskubideen aldeko ekitaldia eta urtarrilaren 3an Mini-Diskoa.",
+      "cuerpo_es": "Ya están fijadas las citas principales de los próximos meses: en diciembre el acto en favor de los derechos de lxs presxs vascxs y el 3 de enero el Mini-Disco infantil."
     },
     {
       "id": "not-2",
@@ -24,73 +24,72 @@
       "cuerpo_eu": "Bazkideek eta herriko jendeak gomendio berriak bidaltzeko aukera dute bikupekulturala@gmail.com helbidera.",
       "cuerpo_es": "Socios y vecinos pueden seguir enviando propuestas de lectura y cine a bikupekulturala@gmail.com."
     },
-{
-  "id": "not-3",
-  "nueva": true,
-  "fecha_eu": "2026-11-29",
-  "fecha_es": "29/11/2026",
-  "titulo_eu": "ENE KANTAK ETA ERRALDOIAK KALEJIRAN IKUSKIZUNA",
-  "titulo_es": "ESPECTÁCULO ENE KANTAK ETA ERRALDOIAK KALEJIRAN ",
-  "resumen_eu": "Bi ordu baino gehiagoko iraupena duen musika eta dibertsio ikuskizuna/kalejira, Ene Kantak taldearen eskutik eta Antsoaingo, Txantreako eta Mendillorriko konpartsen parte-hartzearekin.",
-  "resumen_es": "Contratación de un espectáculo/kalejira familiar de más de dos horas de música y diversión, a cargo del grupo Ene Kantak, con la participación de las comparsas de gigantes de Ansoáin, Txantrea y Mendillorri.",
-  "cuerpo_eu": "Ekitaldia Euskararen Egunari lotuta eta udal programazioaren baitan. Proposamena: BIKUPE Aurrekontua: 17.000 euro.",
-  "cuerpo_es": "Destinado a complementar la programación municipal del Día del Euskera.Propuesta: BIKUPE. Presupuesto: 17.000 euros.",
-  "enlace_url": "https://www.ansoain.es/eu/noticias/aurrekontu-parte-hartzailearentzat-bozkatu-gogokoen-duzun-proposamena-2/",
-  "enlace_texto_eu": "Bozkatzeko webgunera joan",
-  "enlace_texto_es": "Ir a la web de votación",
-  "pdf": "Bikupeko aurrekontu partehartzailea.pdf",
-  "pdf_texto_eu": "Proiektuaren PDFa deskargatu",
-  "pdf_texto_es": "Descargar PDF del proyecto",
-  "fotos": [
     {
-      "id": "foto-1",
-      "url": "presupuesto/foto1.JPG",
-      "alt_eu": "Ene Kantak taldea kalejiran",
-      "alt_es": "Grupo Ene Kantak en la kalejira",
-      "pie_eu": "Ene Kantak taldearen emanaldia.",
-      "pie_es": "Actuación del grupo Ene Kantak."
-    },
-    {
-      "id": "foto-2",
-      "url": "presupuesto/foto2.JPG",
-      "alt_eu": "Antsoaingo konpartsako erraldoiak",
-      "alt_es": "Gigantes de la comparsa de Ansoáin",
-      "pie_eu": "Antsoaingo erraldoien konpartsa.",
-      "pie_es": "Comparsa de gigantes de Ansoáin."
-    },
-    {
-      "id": "foto-3",
-      "url": "presupuesto/foto3.JPG",
-      "alt_eu": "Txantreako konpartsako erraldoiak",
-      "alt_es": "Gigantes de la comparsa de la Txantrea",
-      "pie_eu": "Txantreako erraldoien konpartsa.",
-      "pie_es": "Comparsa de gigantes de la Txantrea."
-    },
-    {
-      "id": "foto-4",
-      "url": "presupuesto/foto4.JPG",
-      "alt_eu": "Mendillorriko konpartsako erraldoiak",
-      "alt_es": "Gigantes de la comparsa de Mendillorri",
-      "pie_eu": "Mendillorriko erraldoien konpartsa.",
-      "pie_es": "Comparsa de gigantes de Mendillorri."
-    },
-    {
-      "id": "foto-5",
-      "url": "presupuesto/foto5.JPG",
-      "alt_eu": "Familien parte-hartzea Euskararen Eguneko kalejiran",
-      "alt_es": "Participación familiar en la kalejira del Día del Euskera",
-      "pie_eu": "Ikusleak eta familiak kalejiran.",
-      "pie_es": "Público y familias durante la kalejira."
+      "id": "not-3",
+      "nueva": true,
+      "fecha_eu": "2026-11-29",
+      "fecha_es": "29/11/2026",
+      "titulo_eu": "ENE KANTAK ETA ERRALDOIAK KALEJIRAN IKUSKIZUNA",
+      "titulo_es": "ESPECTÁCULO ENE KANTAK ETA ERRALDOIAK KALEJIRAN ",
+      "resumen_eu": "Bi ordu baino gehiagoko iraupena duen musika eta dibertsio ikuskizuna/kalejira, Ene Kantak taldearen eskutik eta Antsoaingo, Txantreako eta Mendillorriko konpartsen parte-hartzearekin.",
+      "resumen_es": "Contratación de un espectáculo/kalejira familiar de más de dos horas de música y diversión, a cargo del grupo Ene Kantak, con la participación de las comparsas de gigantes de Ansoáin, Txantrea y Mendillorri.",
+      "cuerpo_eu": "Ekitaldia Euskararen Egunari lotuta eta udal programazioaren baitan. Proposamena: BIKUPE Aurrekontua: 17.000 euro.",
+      "cuerpo_es": "Destinado a complementar la programación municipal del Día del Euskera.Propuesta: BIKUPE. Presupuesto: 17.000 euros.",
+      "enlace_url": "https://www.ansoain.es/eu/noticias/aurrekontu-parte-hartzailearentzat-bozkatu-gogokoen-duzun-proposamena-2/",
+      "enlace_texto_eu": "Bozkatzeko webgunera joan",
+      "enlace_texto_es": "Ir a la web de votación",
+      "pdf": "Bikupeko aurrekontu partehartzailea.pdf",
+      "pdf_texto_eu": "Proiektuaren PDFa deskargatu",
+      "pdf_texto_es": "Descargar PDF del proyecto",
+      "fotos": [
+        {
+          "id": "foto-1",
+          "url": "presupuesto/foto1.JPG",
+          "alt_eu": "Ene Kantak taldea kalejiran",
+          "alt_es": "Grupo Ene Kantak en la kalejira",
+          "pie_eu": "Ene Kantak taldearen emanaldia.",
+          "pie_es": "Actuación del grupo Ene Kantak."
+        },
+        {
+          "id": "foto-2",
+          "url": "presupuesto/foto2.JPG",
+          "alt_eu": "Antsoaingo konpartsako erraldoiak",
+          "alt_es": "Gigantes de la comparsa de Ansoáin",
+          "pie_eu": "Antsoaingo erraldoien konpartsa.",
+          "pie_es": "Comparsa de gigantes de Ansoáin."
+        },
+        {
+          "id": "foto-3",
+          "url": "presupuesto/foto3.JPG",
+          "alt_eu": "Txantreako konpartsako erraldoiak",
+          "alt_es": "Gigantes de la comparsa de la Txantrea",
+          "pie_eu": "Txantreako erraldoien konpartsa.",
+          "pie_es": "Comparsa de gigantes de la Txantrea."
+        },
+        {
+          "id": "foto-4",
+          "url": "presupuesto/foto4.JPG",
+          "alt_eu": "Mendillorriko konpartsako erraldoiak",
+          "alt_es": "Gigantes de la comparsa de Mendillorri",
+          "pie_eu": "Mendillorriko erraldoien konpartsa.",
+          "pie_es": "Comparsa de gigantes de Mendillorri."
+        },
+        {
+          "id": "foto-5",
+          "url": "presupuesto/foto5.JPG",
+          "alt_eu": "Familien parte-hartzea Euskararen Eguneko kalejiran",
+          "alt_es": "Participación familiar en la kalejira del Día del Euskera",
+          "pie_eu": "Ikusleak eta familiak kalejiran.",
+          "pie_es": "Público y familias durante la kalejira."
+        }
+      ],
+      "video": {
+        "url": "presupuesto/video1.mov",
+        "titulo_eu": "Ene Kantak eta erraldoien kalejiraren bideoa",
+        "titulo_es": "Vídeo de Ene Kantak y la kalejira de gigantes",
+        "duracion": "01:00"
+      }
     }
-  ],
-  "video": {
-    "url": "presupuesto/video1.mov",
-    "titulo_eu": "Ene Kantak eta erraldoien kalejiraren bideoa",
-    "titulo_es": "Vídeo de Ene Kantak y la kalejira de gigantes",
-    "duracion": "01:00"
-  }
-}
-    
   ],
   "actos": [
     {
@@ -105,8 +104,8 @@
       "desc_es": "Abierto al pueblo."
     },
     {
-      "fecha_eu": "ABE<br>30",
-      "fecha_es": "30<br>DIC",
+      "fecha_eu": "URT<br>03",
+      "fecha_es": "03<br>ENE",
       "cartel": "",
       "titulo_eu": "Mini-Disko eta mozorro festa.",
       "titulo_es": "Mini-Disco y fiesta de disfraces",
@@ -118,54 +117,54 @@
   ],
   "libros": [
     {
-      "titulo": "\"Feminismoa denon kontua da\" - bell hooks",
+      "titulo": "\"Llegan los cuervos. Un paseo con El Drogas\" - Txalaparta",
       "autor_rec": "Bikupe",
-      "desc_eu": "Feminismoa modu argi, hurbil eta eraldatzailean ulertzeko ezinbesteko saiakera (Katakrak Liburuak).",
-      "desc_es": "Ensayo imprescindible para entender el feminismo de forma clara, cercana y transformadora (editado por Katakrak)."
+      "desc_eu": "Enrique Villarreal \"El Drogas\" nafarraren musika eta kulturari egindako omenaldia bineta formatuan (Txalaparta).",
+      "desc_es": "Homenaje en formato de viñetas a Enrique Villarreal, El Drogas, figura imprescindible de la música y la cultura navarra (Txalaparta)."
     },
     {
-      "titulo": "\"Walden\" - Henry David Thoreau",
+      "titulo": "\"El caimán barbudo\" - Maialen R. Bárcena",
       "autor_rec": "Bikupe",
-      "desc_eu": "Naturarekiko harremanari, bizitza xumeari eta askatasunari buruzko klasikoa, Danele Sarriugartek euskaratua (Katakrak).",
-      "desc_es": "Clásico sobre la vida sencilla, la naturaleza y la libertad individual frente al consumo (edición en euskera de Katakrak)."
+      "desc_eu": "Kubako euskal errefuxiatuen alabak semeari idatzitako gutuna, memoriari, transmisioari eta Habana eta Euskal Herriaren artean hazteari buruz (Txalaparta).",
+      "desc_es": "Carta de la autora a su hijo indagando en la memoria, la transmisión y lo que supone crecer entre La Habana y Euskal Herria (Txalaparta)."
     },
     {
-      "titulo": "\"Calibán y la bruja\" - Silvia Federici",
+      "titulo": "\"Disputar la hegemonía\" - Hainbat egile",
       "autor_rec": "Bikupe",
-      "desc_eu": "Kapitalismoaren sorrera, ondasun komunen galera eta sorgin-ehizaren historia aztertzen dituen funtsezko lana.",
-      "desc_es": "Obra fundamental sobre el origen del capitalismo, el cercamiento de los bienes comunes y la caza de brujas."
+      "desc_eu": "Faxismoaren gorakadaren aurrean afektuak, hizkuntzak eta iruditeriak aztertzen dituen saiakera korala (Txalaparta).",
+      "desc_es": "Ensayo coral en el que nueve voces analizan cómo la extrema derecha se apropia de lenguajes y malestares sociales (Txalaparta)."
     },
     {
-      "titulo": "\"Los desposeídos\" - Ursula K. Le Guin",
+      "titulo": "\"Herriaren etsaia\" - Luis Garde Iriarte",
       "autor_rec": "Bikupe",
-      "desc_eu": "Bi mundu kontrajarriren arteko zientzia-fikziozko eleberri kritikoa: elkartasuna, utopia eta askatasuna jokoan.",
-      "desc_es": "Novela crítica de ciencia ficción entre dos mundos opuestos que pone a prueba la utopía, el apoyo mutuo y la libertad."
+      "desc_eu": "Iruñeko idazlearen euskarazko eleberria, gaur egungo literatura hurbilarekin webguneko katalogoa osatzeko (Txalaparta).",
+      "desc_es": "Novela en euskera del escritor iruindarra publicada por Txalaparta, ideal para equilibrar la sección bilingüe."
     }
   ],
   "peliculas": [
     {
-      "titulo": "\"Black Is Beltza II: Ainhoa\" - Fermin Muguruza",
+      "titulo": "\"Bidasoa 2018-2023\" - Fermin Muguruza",
       "autor_rec": "Bikupe",
-      "desc_eu": "Ainhoak 1988an Euskal Herrira egiten duen bidaia bere aita Manexen lurra ezagutzeko, Gerra Hotzaren azken urteetan.",
-      "desc_es": "El viaje de Ainhoa en 1988 al País Vasco para conocer la tierra de su padre Manex en los últimos años de la Guerra Fría."
+      "desc_eu": "2018tik Bidasoako mugan ezarritako polizia-kontrolari, eragindako heriotzei eta harrera-sareen elkartasunari buruzko dokumentala.",
+      "desc_es": "Documental sobre el control policial en la frontera del Bidasoa desde 2018, las muertes provocadas y la solidaridad de redes de acogida."
     },
     {
-      "titulo": "\"La mort de Guillem\" - Carlos Marqués-Marcet",
+      "titulo": "\"Ander\" - Roberto Castón",
       "autor_rec": "Bikupe",
-      "desc_eu": "1993an Montanejosen faxismoak eraildako 18 urteko gazte valentziarraren kasua eta memoriaren aldeko borroka.",
-      "desc_es": "El caso del joven valenciano antifascista asesinado en Montanejos en 1993 y la lucha por su memoria."
+      "desc_eu": "Euskaraz filmatua, landa-eremuko baserritar baten eta langile migratzaile perutar baten arteko harremana eta aurreiritziak jorratzen ditu.",
+      "desc_es": "Rodada en euskera, retrata la relación entre un baserritarra y un trabajador migrante peruano y cuestiona los prejuicios en el entorno rural."
     },
     {
-      "titulo": "\"Lasa eta Zabala\" - Pablo Malo",
+      "titulo": "\"La muerte de Mikel\" - Imanol Uribe",
       "autor_rec": "Bikupe",
-      "desc_eu": "1983an Baionan desagertutako Joxean Lasa eta Joxi Zabala euskal errefuxiatuen kasuan oinarritutako filma.",
-      "desc_es": "Película basada en el caso de los jóvenes refugiados vascos Joxean Lasa y Joxi Zabala, desaparecidos en Bayona en 1983."
+      "desc_eu": "80ko hamarkadako Euskal Herrian girotutako klasikoa, intolerantziaren, moral bikoitzaren eta gatazka sozialaren inguruan.",
+      "desc_es": "Clásico ambientado en la Euskal Herria de los años 80 que retrata con dureza la intolerancia, la doble moral y la conflictividad social."
     },
     {
-      "titulo": "\"Irati\" - Paul Urkijo Alijo",
+      "titulo": "\"Yo, Daniel Blake\" - Ken Loach",
       "autor_rec": "Bikupe",
-      "desc_eu": "VIII. mendeko Pirinioetan girotutako abentura eta mitologia filma, Enekoren eta Iratiren bidaia jarraituz.",
-      "desc_es": "Aventura y mitología ambientada en los Pirineos del siglo VIII siguiendo el viaje de Eneko e Irati."
+      "desc_eu": "Gizarte-laguntzen labirinto burokratikoan harrapatutako arotz baten istorioa, prekarietatea eta auzoko elkartasuna ardatz hartuta.",
+      "desc_es": "Atrapado en un laberinto burocrático tras un infarto, un carpintero afronta la precariedad y la solidaridad vecinal en este drama europeo."
     }
   ]
 }
