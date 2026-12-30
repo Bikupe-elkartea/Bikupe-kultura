@@ -2,15 +2,15 @@
   "noticias": [
     {
       "id": "not-1",
-      "nueva": false,
+      "nueva": true,
       "fecha_eu": "2026-11-29",
       "fecha_es": "29/11/2026",
-      "titulo_eu": "Gabonetako ekitaldiak martxan",
-      "titulo_es": "Arranca la programación de Navidad",
-      "resumen_eu": "Mini-Diskoa eta Presoen eskubideen aldeko ekitaldia iragarri dira elkartean.",
-      "resumen_es": "Se anuncian el mini disco infantil, y el acto en favor de los derechos de lxs presxs vascxs.",
-      "cuerpo_eu": "Datozen hilabeteetarako hitzordu nagusiak zehaztu dira: abenduan Presoen eskubideen aldeko ekitaldia eta urtarrilaren 3an Mini-Diskoa.",
-      "cuerpo_es": "Ya están fijadas las citas principales de los próximos meses: en diciembre el acto en favor de los derechos de lxs presxs vascxs y el 3 de enero el Mini-Disco infantil."
+      "titulo_eu": "Gabonetako txikientzako jaia!",
+      "titulo_es": "Fiesta para lxs txikis en navidad",
+      "resumen_eu": "Mini-Diskoa iragarri da elkartean.",
+      "resumen_es": "Se anuncia el mini disco infantil.",
+      "cuerpo_eu": "urtarrilaren 3an Mini-Diskoa.",
+      "cuerpo_es": "el 3 de enero Mini-Disco infantil."
     },
     {
       "id": "not-2",
@@ -26,7 +26,7 @@
     },
     {
       "id": "not-3",
-      "nueva": true,
+      "nueva": false,
       "fecha_eu": "2026-11-29",
       "fecha_es": "29/11/2026",
       "titulo_eu": "ENE KANTAK ETA ERRALDOIAK KALEJIRAN IKUSKIZUNA",
@@ -106,7 +106,7 @@
     {
       "fecha_eu": "URT<br>03",
       "fecha_es": "03<br>ENE",
-      "cartel": "",
+      "cartel": "disco.JPG",
       "titulo_eu": "Mini-Disko eta mozorro festa.",
       "titulo_es": "Mini-Disco y fiesta de disfraces",
       "hora_eu": "17:00etan | Bikupe",
