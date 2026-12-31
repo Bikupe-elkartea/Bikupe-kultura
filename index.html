@@ -199,6 +199,12 @@
                 </a>
             </li>
             <li>
+                <a href="#chat" data-ir-a="chat">
+                    <span class="lang-eu-only">Txata</span>
+                    <span class="lang-es-only">Chat</span>
+                </a>
+            </li>
+            <li>
                 <button type="button" id="btn-cerrar-sesion" style="width:100%;text-align:left;background:rgba(0,0,0,0.2);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:6px;padding:0.75rem 1rem;margin-top:0.75rem;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;">
                     <span class="lang-eu-only">Saioa itxi</span>
                     <span class="lang-es-only">Cerrar sesión</span>
@@ -401,6 +407,50 @@
                 Kopiatuta! / ¡Resumen copiado al portapapeles!
             </p>
         </div>
+    </section>
+
+    <!-- VISTA 7: CHAT DE SOCIOS (Google Sheets + Apps Script) -->
+    <section id="chat" class="container vista-seccion">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+            <h2 class="titulo-seccion" style="margin:0;">
+                <span class="lang-eu-only">Bazkideen txata</span>
+                <span class="lang-es-only">Chat de socios</span>
+            </h2>
+            <button type="button" id="btn-refrescar-chat" style="padding:0.45rem 0.85rem;background:transparent;color:#7f1926;border:1px solid #7f1926;border-radius:4px;cursor:pointer;font-weight:600;">
+                <span class="lang-eu-only">Eguneratu</span>
+                <span class="lang-es-only">Actualizar</span>
+            </button>
+        </div>
+        <p class="subtitulo-es lang-eu-only">Abisuak, gomendioak eta elkarteko egunerokoa.</p>
+        <p class="subtitulo-es lang-es-only">Avisos, recomendaciones y el día a día de la sociedad.</p>
+
+        <form id="form-chat" class="caja-historia" style="margin-bottom:1.5rem;">
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+                <input
+                    type="text"
+                    id="chat-socio"
+                    placeholder="Nº / Izena"
+                    maxlength="20"
+                    required
+                    style="flex:0 0 140px;padding:0.65rem;border:1px solid var(--color-borde);border-radius:6px;font-family:inherit;background:#fff;"
+                >
+                <input
+                    type="text"
+                    id="chat-texto"
+                    placeholder="Idatzi mezua... / Escribe un mensaje..."
+                    maxlength="400"
+                    required
+                    style="flex:1 1 220px;padding:0.65rem;border:1px solid var(--color-borde);border-radius:6px;font-family:inherit;background:#fff;"
+                >
+                <button type="submit" id="btn-enviar-chat" class="btn" style="border:none;cursor:pointer;">
+                    <span class="lang-eu-only">Bidali</span>
+                    <span class="lang-es-only">Enviar</span>
+                </button>
+            </div>
+            <p id="chat-estado" class="autor-rec" style="margin:0;"></p>
+        </form>
+
+        <div id="chat-lista" class="caja-historia"></div>
     </section>
 
     <footer class="footer">
@@ -631,18 +681,34 @@
             return valor.toFixed(2).replace('.', ',') + ' €';
         }
 
-        function actualizarSocioEnComanda() {
-            const socio = sessionStorage.getItem('bikupe_num_socio') || localStorage.getItem('bikupe_socio_recordado');
+        function obtenerSocioActual() {
+            return sessionStorage.getItem('bikupe_num_socio') || localStorage.getItem('bikupe_socio_recordado') || '';
+        }
+
+        function sincronizarDatosSocioEnVista() {
+            const socio = obtenerSocioActual();
             if (comandaSocioInfo) {
                 comandaSocioInfo.textContent = socio
                     ? `Bazkide zk. / Socio nº ${socio}`
                     : '';
             }
+
+            const chatSocioInput = document.getElementById('chat-socio');
+            if (chatSocioInput) {
+                if (socio) {
+                    chatSocioInput.value = socio;
+                    chatSocioInput.readOnly = true;
+                    chatSocioInput.style.background = '#efe7dc';
+                } else {
+                    chatSocioInput.readOnly = false;
+                    chatSocioInput.style.background = '#fff';
+                }
+            }
         }
 
         if (tieneAccesoVigente() && filtroAcceso) {
             filtroAcceso.style.display = 'none';
-            actualizarSocioEnComanda();
+            sincronizarDatosSocioEnVista();
             registrarUsoDiario();
         }
 
@@ -730,7 +796,7 @@
                 if (res && res.ok) {
                     const claveParaGuardar = res.esNueva && res.nuevaClave ? res.nuevaClave : claveIntroducida;
                     guardarSesionActiva(numSocio, claveParaGuardar, Boolean(checkRecordar?.checked));
-                    actualizarSocioEnComanda();
+                    sincronizarDatosSocioEnVista();
 
                     if (res.esNueva && res.nuevaClave && avisoNuevaClave && textoNuevaClave && camposLogin) {
                         textoNuevaClave.textContent = res.nuevaClave;
@@ -780,7 +846,7 @@
             if (recSocio) recSocio.value = '';
             if (recEmail) recEmail.value = '';
             volverALogin();
-            if (comandaSocioInfo) comandaSocioInfo.textContent = '';
+            sincronizarDatosSocioEnVista();
 
             if (filtroAcceso) {
                 filtroAcceso.style.display = 'flex';
@@ -878,7 +944,7 @@
         });
 
         btnCopiarComanda?.addEventListener('click', async () => {
-            const socio = sessionStorage.getItem('bikupe_num_socio') || localStorage.getItem('bikupe_socio_recordado') || '-';
+            const socio = obtenerSocioActual() || '-';
             const fecha = new Date().toLocaleDateString('es-ES');
             const lineas = [`Bikupe Elkartea (${fecha}) — Socio nº ${socio}`];
 
@@ -914,10 +980,94 @@
             .then(res => res.json())
             .then(data => {
                 catalogoConsumos = data.categorias || [];
-                actualizarSocioEnComanda();
+                sincronizarDatosSocioEnVista();
                 pintarConsumos();
             })
             .catch(err => console.error('Error cargando consumo.json:', err));
+
+        // ==========================================
+        // CHAT DE SOCIOS (Google Sheets + Apps Script)
+        // ==========================================
+        const chatListaEl = document.getElementById('chat-lista');
+        const formChatEl = document.getElementById('form-chat');
+        const chatSocioEl = document.getElementById('chat-socio');
+        const chatTextoEl = document.getElementById('chat-texto');
+        const chatEstadoEl = document.getElementById('chat-estado');
+        const btnEnviarChatEl = document.getElementById('btn-enviar-chat');
+        const btnRefrescarChatEl = document.getElementById('btn-refrescar-chat');
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        async function cargarChat() {
+            if (!chatListaEl) return;
+            sincronizarDatosSocioEnVista();
+            chatListaEl.innerHTML = '<p class="autor-rec">Mezuak kargatzen... / Cargando mensajes...</p>';
+
+            try {
+                const res = await fetch(`${URL_API_BIKUPE}?accion=chat&t=${Date.now()}`, { cache: 'no-store' });
+                const data = await res.json();
+
+                if (!data?.ok || !Array.isArray(data.mensajes) || data.mensajes.length === 0) {
+                    chatListaEl.innerHTML = '<p class="autor-rec">Oraindik ez dago mezurik. / Aún no hay mensajes.</p>';
+                    return;
+                }
+
+                chatListaEl.innerHTML = data.mensajes.map((m) => {
+                    const fechaCorta = m.fecha
+                        ? new Date(m.fecha).toLocaleString('es-ES', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                        : '';
+                    return `
+                        <div class="ficha-recomendacion">
+                            <div class="autor-rec"><strong>#${escapeHtml(m.socio)}</strong> · ${escapeHtml(fechaCorta)}</div>
+                            <p>${escapeHtml(m.texto)}</p>
+                        </div>
+                    `;
+                }).join('');
+            } catch (_) {
+                chatListaEl.innerHTML = '<p class="autor-rec">Errorea mezuak kargatzean. / Error al cargar mensajes.</p>';
+            }
+        }
+
+        formChatEl?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const socio = (obtenerSocioActual() || chatSocioEl?.value || '').trim().slice(0, 20);
+            const texto = (chatTextoEl?.value || '').trim().slice(0, 400);
+            if (!socio || !texto) return;
+
+            if (btnEnviarChatEl) btnEnviarChatEl.disabled = true;
+            if (chatEstadoEl) chatEstadoEl.textContent = 'Bidaltzen... / Enviando...';
+
+            try {
+                await fetch(URL_API_BIKUPE, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ accion: 'enviar_chat', socio, texto })
+                });
+
+                if (chatTextoEl) chatTextoEl.value = '';
+                if (chatEstadoEl) chatEstadoEl.textContent = 'Eginda. / Enviado.';
+                setTimeout(cargarChat, 700);
+            } catch (_) {
+                if (chatEstadoEl) chatEstadoEl.textContent = 'Ezin izan da bidali. / No se pudo enviar.';
+            } finally {
+                if (btnEnviarChatEl) btnEnviarChatEl.disabled = false;
+            }
+        });
+
+        btnRefrescarChatEl?.addEventListener('click', cargarChat);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -962,6 +1112,10 @@
             enlacesMenu.forEach((enlace) => {
                 enlace.classList.toggle('nav-activo', enlace.getAttribute('data-ir-a') === idSeccion);
             });
+
+            if (idSeccion === 'chat') {
+                cargarChat();
+            }
 
             cerrarMenu();
             window.scrollTo({ top: 0, behavior: 'smooth' });
