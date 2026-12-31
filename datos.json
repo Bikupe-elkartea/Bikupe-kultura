@@ -26,70 +26,16 @@
     },
     {
       "id": "not-3",
-      "nueva": false,
-      "fecha_eu": "2026-11-29",
-      "fecha_es": "29/11/2026",
-      "titulo_eu": "ENE KANTAK ETA ERRALDOIAK KALEJIRAN IKUSKIZUNA",
-      "titulo_es": "ESPECTÁCULO ENE KANTAK ETA ERRALDOIAK KALEJIRAN ",
-      "resumen_eu": "Bi ordu baino gehiagoko iraupena duen musika eta dibertsio ikuskizuna/kalejira, Ene Kantak taldearen eskutik eta Antsoaingo, Txantreako eta Mendillorriko konpartsen parte-hartzearekin.",
-      "resumen_es": "Contratación de un espectáculo/kalejira familiar de más de dos horas de música y diversión, a cargo del grupo Ene Kantak, con la participación de las comparsas de gigantes de Ansoáin, Txantrea y Mendillorri.",
-      "cuerpo_eu": "Ekitaldia Euskararen Egunari lotuta eta udal programazioaren baitan. Proposamena: BIKUPE Aurrekontua: 17.000 euro.",
-      "cuerpo_es": "Destinado a complementar la programación municipal del Día del Euskera.Propuesta: BIKUPE. Presupuesto: 17.000 euros.",
-      "enlace_url": "https://www.ansoain.es/eu/noticias/aurrekontu-parte-hartzailearentzat-bozkatu-gogokoen-duzun-proposamena-2/",
-      "enlace_texto_eu": "Bozkatzeko webgunera joan",
-      "enlace_texto_es": "Ir a la web de votación",
-      "pdf": "Bikupeko aurrekontu partehartzailea.pdf",
-      "pdf_texto_eu": "Proiektuaren PDFa deskargatu",
-      "pdf_texto_es": "Descargar PDF del proyecto",
-      "fotos": [
-        {
-          "id": "foto-1",
-          "url": "presupuesto/foto1.JPG",
-          "alt_eu": "Ene Kantak taldea kalejiran",
-          "alt_es": "Grupo Ene Kantak en la kalejira",
-          "pie_eu": "Ene Kantak taldearen emanaldia.",
-          "pie_es": "Actuación del grupo Ene Kantak."
-        },
-        {
-          "id": "foto-2",
-          "url": "presupuesto/foto2.JPG",
-          "alt_eu": "Antsoaingo konpartsako erraldoiak",
-          "alt_es": "Gigantes de la comparsa de Ansoáin",
-          "pie_eu": "Antsoaingo erraldoien konpartsa.",
-          "pie_es": "Comparsa de gigantes de Ansoáin."
-        },
-        {
-          "id": "foto-3",
-          "url": "presupuesto/foto3.JPG",
-          "alt_eu": "Txantreako konpartsako erraldoiak",
-          "alt_es": "Gigantes de la comparsa de la Txantrea",
-          "pie_eu": "Txantreako erraldoien konpartsa.",
-          "pie_es": "Comparsa de gigantes de la Txantrea."
-        },
-        {
-          "id": "foto-4",
-          "url": "presupuesto/foto4.JPG",
-          "alt_eu": "Mendillorriko konpartsako erraldoiak",
-          "alt_es": "Gigantes de la comparsa de Mendillorri",
-          "pie_eu": "Mendillorriko erraldoien konpartsa.",
-          "pie_es": "Comparsa de gigantes de Mendillorri."
-        },
-        {
-          "id": "foto-5",
-          "url": "presupuesto/foto5.JPG",
-          "alt_eu": "Familien parte-hartzea Euskararen Eguneko kalejiran",
-          "alt_es": "Participación familiar en la kalejira del Día del Euskera",
-          "pie_eu": "Ikusleak eta familiak kalejiran.",
-          "pie_es": "Público y familias durante la kalejira."
-        }
-      ],
-      "video": {
-        "url": "presupuesto/video1.mov",
-        "titulo_eu": "Ene Kantak eta erraldoien kalejiraren bideoa",
-        "titulo_es": "Vídeo de Ene Kantak y la kalejira de gigantes",
-        "duracion": "01:00"
-      }
-    }
+      "nueva": true,
+      "fecha_eu": "2026-12-31",
+      "fecha_es": "31/12/2026",
+      "titulo_eu": "Txat berria bazkideentzako eta txanden gunea.",
+      "titulo_es": "Nuevo chat para lxs socixs y apartado de turnos.",
+      "resumen_eu": "Gune berriak aplikazioan txat bat bazkideak ideiak jartzeko eta txanden gunean behin sorteoa egina begiratzeko zein txanda tokatu zaizun.",
+      "resumen_es": "Nuevos apartados en la app, un chat para que lxs socixs puedan dejar ideas y un apartado de turnos para cuando sehaga el sorteo saber cual te ha tocado.",
+      "cuerpo_eu": "Gune berriak aplikazioan txat bat bazkideak ideiak jartzeko eta txanden gunean behin sorteoa egina begiratzeko zein txanda tokatu zaizun.",
+      "cuerpo_es": "Nuevos apartados en la app, un chat para que lxs socixs puedan dejar ideas y un apartado de turnos para cuando sehaga el sorteo saber cual te ha tocado.",
+     }
   ],
   "actos": [
     {
