@@ -199,6 +199,12 @@
                 </a>
             </li>
             <li>
+                <a href="#txandak" data-ir-a="txandak">
+                    <span class="lang-eu-only">Txandak</span>
+                    <span class="lang-es-only">Turnos</span>
+                </a>
+            </li>
+            <li>
                 <a href="#chat" data-ir-a="chat">
                     <span class="lang-eu-only">Txata</span>
                     <span class="lang-es-only">Chat</span>
@@ -409,7 +415,84 @@
         </div>
     </section>
 
-    <!-- VISTA 7: CHAT DE SOCIOS (Google Sheets + Apps Script) -->
+    <!-- VISTA 7: TXANDAK / TURNOS (Barra y actividades por número de socio) -->
+    <section id="txandak" class="container vista-seccion">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+            <h2 class="titulo-seccion" style="margin:0;">
+                <span class="lang-eu-only">Txandak</span>
+                <span class="lang-es-only">Turnos</span>
+            </h2>
+            <button type="button" id="btn-refrescar-txandak" style="padding:0.45rem 0.85rem;background:transparent;color:#7f1926;border:1px solid #7f1926;border-radius:4px;cursor:pointer;font-weight:600;">
+                <span class="lang-eu-only">Eguneratu</span>
+                <span class="lang-es-only">Actualizar</span>
+            </button>
+        </div>
+        <p class="subtitulo-es lang-eu-only">Zozketaren bidez esleitutako barra- eta jarduera-txandak (bazkide zenbakika soilik, pribatutasunagatik).</p>
+        <p class="subtitulo-es lang-es-only">Turnos de barra y actividades asignados por sorteo (solo por número de socio, sin nombres).</p>
+
+        <div class="caja-historia" style="margin-bottom:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+            <input
+                type="number"
+                id="txandak-buscar-socio"
+                min="1"
+                placeholder="Bazkide zk. / Nº socio"
+                style="flex:0 0 170px;padding:0.65rem;border:1px solid var(--color-borde);border-radius:6px;font-family:inherit;background:#fff;"
+            >
+            <select
+                id="txandak-filtro-tipo"
+                style="flex:0 0 180px;padding:0.65rem;border:1px solid var(--color-borde);border-radius:6px;font-family:inherit;background:#fff;"
+            >
+                <option value="todos">Guztiak / Todos</option>
+                <option value="barra">Barra</option>
+                <option value="actividad">Jarduerak / Actividades</option>
+            </select>
+            <button type="button" id="btn-txandak-mios" style="padding:0.65rem 0.95rem;background:#7f1926;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">
+                <span class="lang-eu-only">Nire txandak</span>
+                <span class="lang-es-only">Mis turnos</span>
+            </button>
+        </div>
+
+        <div id="txandak-estado" class="autor-rec" style="margin-bottom:0.75rem;"></div>
+
+        <div class="caja-historia" style="overflow-x:auto;padding:0.5rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+                <thead>
+                    <tr style="border-bottom:2px solid #7f1926;text-align:left;color:#7f1926;">
+                        <th style="padding:0.6rem;">
+                            <span class="lang-eu-only">Bazkidea</span>
+                            <span class="lang-es-only">Socio</span>
+                        </th>
+                        <th style="padding:0.6rem;">
+                            <span class="lang-eu-only">Data</span>
+                            <span class="lang-es-only">Fecha</span>
+                        </th>
+                        <th style="padding:0.6rem;">
+                            <span class="lang-eu-only">Mota</span>
+                            <span class="lang-es-only">Tipo</span>
+                        </th>
+                        <th style="padding:0.6rem;">
+                            <span class="lang-eu-only">Jarduera</span>
+                            <span class="lang-es-only">Actividad</span>
+                        </th>
+                        <th style="padding:0.6rem;">
+                            <span class="lang-eu-only">Ordutegia</span>
+                            <span class="lang-es-only">Horario</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="txandak-tbody">
+                    <tr>
+                        <td colspan="5" style="padding:1rem;text-align:center;opacity:0.75;">
+                            <span class="lang-eu-only">Zozketaren zain...</span>
+                            <span class="lang-es-only">Pendiente del sorteo...</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- VISTA 8: CHAT DE SOCIOS (Google Sheets + Apps Script) -->
     <section id="chat" class="container vista-seccion">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
             <h2 class="titulo-seccion" style="margin:0;">
@@ -986,6 +1069,113 @@
             .catch(err => console.error('Error cargando consumo.json:', err));
 
         // ==========================================
+        // TXANDAK / TURNOS (Google Sheets + Apps Script)
+        // ==========================================
+        const txandakTbodyEl = document.getElementById('txandak-tbody');
+        const txandakEstadoEl = document.getElementById('txandak-estado');
+        const txandakBuscarSocioEl = document.getElementById('txandak-buscar-socio');
+        const txandakFiltroTipoEl = document.getElementById('txandak-filtro-tipo');
+        const btnTxandakMiosEl = document.getElementById('btn-txandak-mios');
+        const btnRefrescarTxandakEl = document.getElementById('btn-refrescar-txandak');
+
+        let listaTxandak = [];
+
+        function normalizarTipoTurno(tipo = '') {
+            const t = String(tipo).trim().toLowerCase();
+            if (t.includes('barra')) return 'barra';
+            if (t.includes('act') || t.includes('jard')) return 'actividad';
+            return t;
+        }
+
+        function pintarTxandak() {
+            if (!txandakTbodyEl) return;
+            const filtroSocio = String(txandakBuscarSocioEl?.value || '').trim();
+            const filtroTipo = String(txandakFiltroTipoEl?.value || 'todos');
+            const socioSesion = String(obtenerSocioActual() || '').trim();
+
+            const filtrados = listaTxandak.filter((item) => {
+                const socioItem = String(item.socio || '').trim();
+                const tipoNorm = normalizarTipoTurno(item.tipo);
+                if (filtroSocio && socioItem !== filtroSocio) return false;
+                if (filtroTipo !== 'todos' && tipoNorm !== filtroTipo) return false;
+                return true;
+            });
+
+            if (txandakEstadoEl) {
+                txandakEstadoEl.textContent = listaTxandak.length
+                    ? `Erakutsitako txandak / Turnos mostrados: ${filtrados.length}`
+                    : 'Oraindik ez dago zozketako txandarik. / Aún no hay turnos del sorteo cargados.';
+            }
+
+            if (!filtrados.length) {
+                txandakTbodyEl.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="padding:1rem;text-align:center;opacity:0.75;">
+                            <span class="lang-eu-only">Ez dago txandarik iragazki horrekin.</span>
+                            <span class="lang-es-only">No hay turnos con ese filtro.</span>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            txandakTbodyEl.innerHTML = filtrados.map((item) => {
+                const socioItem = String(item.socio || '').trim();
+                const esMio = socioSesion && socioItem === socioSesion;
+                const tipoNorm = normalizarTipoTurno(item.tipo);
+                const etiquetaTipo = tipoNorm === 'barra'
+                    ? 'Barra'
+                    : (tipoNorm === 'actividad' ? 'Jarduera / Actividad' : escapeHtml(item.tipo || '-'));
+
+                return `
+                    <tr style="border-bottom:1px solid #e6dfd5;${esMio ? 'background:#f7ecee;font-weight:600;' : ''}">
+                        <td style="padding:0.6rem;">#${escapeHtml(socioItem)}</td>
+                        <td style="padding:0.6rem;">${escapeHtml(item.fecha || '-')}</td>
+                        <td style="padding:0.6rem;">${etiquetaTipo}</td>
+                        <td style="padding:0.6rem;">${escapeHtml(item.actividad || '-')}</td>
+                        <td style="padding:0.6rem;">${escapeHtml(item.horario || '-')}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function cargarTxandak() {
+            if (!txandakTbodyEl) return;
+            if (txandakEstadoEl) {
+                txandakEstadoEl.textContent = 'Txandak kargatzen... / Cargando turnos...';
+            }
+
+            try {
+                const res = await fetch(`${URL_API_BIKUPE}?accion=txandak&t=${Date.now()}`, { cache: 'no-store' });
+                const data = await res.json();
+
+                if (!data?.ok || !Array.isArray(data.turnos)) {
+                    listaTxandak = [];
+                    pintarTxandak();
+                    return;
+                }
+
+                listaTxandak = data.turnos;
+                pintarTxandak();
+            } catch (_) {
+                if (txandakEstadoEl) {
+                    txandakEstadoEl.textContent = 'Errorea txandak kargatzean / Error al cargar turnos.';
+                }
+            }
+        }
+
+        txandakBuscarSocioEl?.addEventListener('input', pintarTxandak);
+        txandakFiltroTipoEl?.addEventListener('change', pintarTxandak);
+        btnTxandakMiosEl?.addEventListener('click', () => {
+            const socioSesion = String(obtenerSocioActual() || '').trim();
+            if (txandakBuscarSocioEl) {
+                txandakBuscarSocioEl.value = socioSesion;
+            }
+            pintarTxandak();
+        });
+        btnRefrescarTxandakEl?.addEventListener('click', cargarTxandak);
+
+        // ==========================================
         // CHAT DE SOCIOS (Google Sheets + Apps Script)
         // ==========================================
         const chatListaEl = document.getElementById('chat-lista');
@@ -1113,7 +1303,9 @@
                 enlace.classList.toggle('nav-activo', enlace.getAttribute('data-ir-a') === idSeccion);
             });
 
-            if (idSeccion === 'chat') {
+            if (idSeccion === 'txandak') {
+                cargarTxandak();
+            } else if (idSeccion === 'chat') {
                 cargarChat();
             }
 
